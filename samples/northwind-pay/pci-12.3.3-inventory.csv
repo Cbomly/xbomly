@@ -1,0 +1,27 @@
+Cryptographic asset,Purpose,Found in,Where used,Places,Broken today,Quantum-vulnerable,Planned replacement,Justification,Reviewed,Next review due,Project,Tool
+EC P-256,Certificate,"certificate, source",certs/ec-sha1.crt:1; src/crypto_utils.py:9; web/auth.ts:3,3,no,yes,,,2026-12-07,2027-12-07,northwind-pay,xbomly 0.16.8
+ECDH,Key agreement,config,nginx.conf:3,1,no,yes,,,2026-12-07,2027-12-07,northwind-pay,xbomly 0.16.8
+ECDH P-384,Key agreement,source,svc/server.go:13,1,no,yes,,,2026-12-07,2027-12-07,northwind-pay,xbomly 0.16.8
+ECDSA (SHA-1),Digital signature,certificate-signature,certs/ec-sha1.crt:1,1,no,yes,,,2026-12-07,2027-12-07,northwind-pay,xbomly 0.16.8
+ECDSA (SHA-256),Digital signature,source,svc/Signer.java:14,1,no,yes,,,2026-12-07,2027-12-07,northwind-pay,xbomly 0.16.8
+Ed25519,Digital signature,public-key,certs/signing.pub:1,1,no,yes,,,2026-12-07,2027-12-07,northwind-pay,xbomly 0.16.8
+RSA,Public-key encryption or key exchange,source,svc/Signer.java:8,1,no,yes,,,2026-12-07,2027-12-07,northwind-pay,xbomly 0.16.8
+RSA signature,Digital signature,"config, source",nginx.conf:3; src/crypto_utils.py:14,2,no,yes,,,2026-12-07,2027-12-07,northwind-pay,xbomly 0.16.8
+RSA signature (RS256),Digital signature,source,src/crypto_utils.py:21,1,no,yes,,,2026-12-07,2027-12-07,northwind-pay,xbomly 0.16.8
+RSA signature (SHA-256),Digital signature,certificate-signature,certs/old.pem:1; certs/server.crt:1; certs/server.der,3,no,yes,,,2026-12-07,2027-12-07,northwind-pay,xbomly 0.16.8
+RSA-1024,Public-key encryption or key exchange,"certificate, source",certs/old.pem:1; svc/Signer.java:9,2,no,yes,,,2026-12-07,2027-12-07,northwind-pay,xbomly 0.16.8
+RSA-2048,Public-key encryption or key exchange,"certificate, private-key, source",certs/server.crt:1; certs/server.der; certs/server.key:1; native/legacy.c:5; src/crypto_utils.py:8; web/auth.ts:7,6,no,yes,,,2026-12-07,2027-12-07,northwind-pay,xbomly 0.16.8
+RSA-3072,Public-key encryption or key exchange,source,svc/server.go:12,1,no,yes,,,2026-12-07,2027-12-07,northwind-pay,xbomly 0.16.8
+X25519,Key agreement,source,svc/server.go:17,1,no,yes,,,2026-12-07,2027-12-07,northwind-pay,xbomly 0.16.8
+MD5,Hashing,source,native/legacy.c:7; src/crypto_utils.py:18,2,yes,no,,,2026-12-07,2027-12-07,northwind-pay,xbomly 0.16.8
+RC4,Encryption,source,native/legacy.c:6,1,yes,no,,,2026-12-07,2027-12-07,northwind-pay,xbomly 0.16.8
+SHA-1,Hashing,"certificate-signature, source",certs/ec-sha1.crt:1; svc/server.go:14; web/auth.ts:4,3,yes,no,,,2026-12-07,2027-12-07,northwind-pay,xbomly 0.16.8
+TLS 1.0,Protocol,"config, source",nginx.conf:2; svc/server.go:16,2,yes,no,,,2026-12-07,2027-12-07,northwind-pay,xbomly 0.16.8
+AES-128,Encryption,config,nginx.conf:3,1,no,no,,,2026-12-07,2027-12-07,northwind-pay,xbomly 0.16.8
+Hybrid X25519MLKEM768,Key encapsulation,source,svc/server.go:17,1,no,no,,,2026-12-07,2027-12-07,northwind-pay,xbomly 0.16.8
+ML-KEM-768,Key encapsulation,source,src/pq.py:4,1,no,no,,,2026-12-07,2027-12-07,northwind-pay,xbomly 0.16.8
+SHA-256,Hashing,source,src/crypto_utils.py:14,1,no,no,,,2026-12-07,2027-12-07,northwind-pay,xbomly 0.16.8
+Secure random number generator,Random numbers,source,svc/server.go:5,1,no,no,,,2026-12-07,2027-12-07,northwind-pay,xbomly 0.16.8
+TLS 1.2,Protocol,config,nginx.conf:2,1,no,no,,,2026-12-07,2027-12-07,northwind-pay,xbomly 0.16.8
+TLS 1.3,Protocol,config,nginx.conf:2,1,no,no,,,2026-12-07,2027-12-07,northwind-pay,xbomly 0.16.8
+Triple DES,Encryption,"config, source",nginx.conf:3; svc/Signer.java:21,2,no,no,,,2026-12-07,2027-12-07,northwind-pay,xbomly 0.16.8

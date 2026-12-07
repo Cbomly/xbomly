@@ -1,0 +1,129 @@
+{
+  "id": "us",
+  "name": "United States: EO 14412, OMB M-26-15, NIST IR 8547 and CISA SBOM minimum elements",
+  "version": "2026.11",
+  "jurisdiction": "US",
+  "review_status": "stable",
+  "summary": "For software vendors selling to US federal agencies and their contractors.",
+  "extends": [
+    "baseline"
+  ],
+  "references": {
+    "nist-ir-8547": {
+      "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards",
+      "issuer": "NIST",
+      "date": "2026-10",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+      "status": "guidance. Every quantum-vulnerable signature (RSA, ECDSA, EdDSA) and key-establishment (DH, ECDH, MQV, RSA) row in tables 2 and 4 reads \"Deprecated after 2030\" and \"Disallowed after 2035\".",
+      "deadline": "Deprecated after 2030, disallowed after 2035",
+      "verified": "2026-11-30"
+    },
+    "eo-14412": {
+      "title": "Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks",
+      "issuer": "The White House",
+      "date": "2026-06-22",
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf",
+      "status": "binding on federal agencies. Sec. 4(b): high value assets and high impact systems (not national security systems) move to PQC key establishment by 2030-12-31 and PQC signatures by 2031-12-31. Sec. 5(d): CISA and NIST issue guidance on minimum elements for a cryptographic bill of materials within 270 days. Sec. 6(c): FAR Council proposes a rule that contractors comply with NIST FIPS, including PQC algorithms, by 2030-12-31.",
+      "deadline": "Key exchange by 2030-12-31; signatures by 2031-12-31",
+      "verified": "2026-11-30"
+    },
+    "omb-m-26-15": {
+      "title": "OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography",
+      "issuer": "Office of Management and Budget",
+      "date": "2026-06-24",
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf",
+      "status": "binding on federal agencies. Agencies keep a central CBOM, migrate by 2030-12-31 (key establishment for high-impact systems 2028-2030, signatures 2031, the rest 2035), reference CISA's PQC product categories when buying, include PQC-readiness and crypto agility in vendor requirements, and support TLS 1.3 by 2030-01-02.",
+      "deadline": "Migrate by 2030-12-31 (signatures 2031, the rest 2035)",
+      "verified": "2026-11-30"
+    },
+    "cisa-sbom-2026": {
+      "title": "2026 Minimum Elements for a Software Bill of Materials (SBOM)",
+      "issuer": "CISA, NSA, FBI and international partners",
+      "date": "2026-07-29",
+      "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/422a7eb",
+      "status": "joint guidance replacing NTIA's 2021 minimum elements. Data fields (2025 draft) include SBOM author, software producer, component name, version, software identifiers, hash, licence, dependency relationship, tool name, timestamp and generation context.",
+      "deadline": "No fixed date, applies now",
+      "verified": "2026-11-30"
+    }
+  },
+  "rules": [
+    {
+      "id": "US-PQC-001",
+      "title": "Quantum-vulnerable crypto: deprecated after 2030, disallowed after 2035",
+      "severity": "high",
+      "message": "NIST IR 8547 deprecates RSA, elliptic-curve and Diffie-Hellman after 2030 and disallows them after 2035. OMB M-26-15 tells agencies to put PQC readiness and crypto agility in vendor requirements, and EO 14412 has the FAR Council propose that contractors meet NIST's PQC standards by the end of 2030.",
+      "due": "Deprecated after 2030, disallowed after 2035",
+      "references": [
+        "nist-ir-8547",
+        "omb-m-26-15",
+        "eo-14412"
+      ]
+    },
+    {
+      "id": "US-PQC-002",
+      "title": "Quantum-vulnerable key exchange (federal deadline 2030-12-31)",
+      "severity": "high",
+      "message": "EO 14412 requires federal high value assets and high impact systems to use post-quantum key establishment by 31 December 2030. OMB M-26-15 also requires TLS 1.3 or later by 2 January 2030.",
+      "due": "2030-12-31",
+      "references": [
+        "eo-14412",
+        "omb-m-26-15",
+        "nist-ir-8547"
+      ]
+    },
+    {
+      "id": "US-PQC-003",
+      "title": "Quantum-vulnerable signatures (federal deadline 2031-12-31)",
+      "severity": "high",
+      "message": "EO 14412 requires federal high value assets and high impact systems to use post-quantum digital signatures by 31 December 2031.",
+      "due": "2031-12-31",
+      "references": [
+        "eo-14412",
+        "nist-ir-8547"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "US-CBOM-001",
+      "title": "Cryptographic inventory (CBOM) produced",
+      "severity": "medium",
+      "type": "crypto-inventory",
+      "message": "OMB M-26-15 has agencies keep a central CBOM, and EO 14412 has CISA and NIST define its minimum elements so cryptographic assets can be assessed automatically.",
+      "references": [
+        "omb-m-26-15",
+        "eo-14412"
+      ]
+    },
+    {
+      "id": "US-SBOM-001",
+      "title": "Software bill of materials (SBOM) produced",
+      "severity": "high",
+      "type": "sbom-present",
+      "message": "CISA, NSA, FBI and international partners published updated SBOM minimum elements in July 2026, the baseline US buyers use to judge a supplier's SBOM.",
+      "references": [
+        "cisa-sbom-2026"
+      ]
+    },
+    {
+      "id": "US-SBOM-002",
+      "title": "CISA minimum data fields",
+      "severity": "medium",
+      "type": "sbom-fields",
+      "message": "CISA's minimum elements include component name, version, producer, software identifiers, hash and licence for each component. SBOM author, tool name, timestamp and generation context are added by Xbomly.",
+      "references": [
+        "cisa-sbom-2026"
+      ]
+    },
+    {
+      "id": "US-SBOM-003",
+      "title": "Dependency relationships recorded",
+      "severity": "low",
+      "type": "dependencies-present",
+      "message": "Dependency relationships are one of CISA's minimum elements.",
+      "references": [
+        "cisa-sbom-2026"
+      ]
+    }
+  ]
+}

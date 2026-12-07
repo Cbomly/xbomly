@@ -1,0 +1,74 @@
+{
+  "id": "pci-dss",
+  "name": "PCI DSS v4.0.1: cryptography inventory and review",
+  "version": "2026.11-draft",
+  "jurisdiction": "global",
+  "review_status": "draft",
+  "summary": "For vendors whose software stores, processes or transmits payment card data, anywhere in the world.",
+  "extends": [
+    "baseline"
+  ],
+  "references": {
+    "pci-dss-4": {
+      "title": "Payment Card Industry Data Security Standard v4.0.1 (requirements 4.2.1, 4.2.1.1, 6.3.2 and 12.3.3)",
+      "issuer": "PCI Security Standards Council",
+      "date": "2024-06",
+      "url": "https://www.pcisecuritystandards.org/document_library/",
+      "status": "contractual through the card brands. 12.3.3 and 6.3.2 were best practice until 2025-03-31 and are required since. 12.3.3: inventory of cipher suites and protocols, monitoring of industry trends, and \"a plan, to respond to anticipated changes in cryptographic vulnerabilities\".",
+      "deadline": "No fixed date, applies now (required since 2025-03-31)",
+      "verified": "2026-11-30 (copy of the standard text, not the PCI SSC PDF)"
+    }
+  },
+  "rules": [
+    {
+      "id": "PCI-12.3.3",
+      "title": "Quantum-vulnerable cipher suites: needs a response plan",
+      "severity": "medium",
+      "message": "Requirement 12.3.3 asks for all cipher suites and protocols in use to be documented and reviewed at least every 12 months, with a documented plan to respond to anticipated changes in cryptographic vulnerabilities. Quantum attacks on RSA and elliptic curves are the best-known anticipated change.",
+      "due": "Every 12 months (required since 2025-03-31)",
+      "references": [
+        "pci-dss-4"
+      ]
+    },
+    {
+      "id": "PCI-4.2.1",
+      "title": "Expired certificate",
+      "severity": "high",
+      "message": "Requirement 4.2.1 requires certificates that protect card data in transit to be valid and not expired or revoked.",
+      "references": [
+        "pci-dss-4"
+      ]
+    },
+    {
+      "id": "PCI-4.2.1-SEEN",
+      "title": "Insecure protocol or cipher seen in production",
+      "severity": "high",
+      "message": "Requirement 4.2.1 asks that the protocol in use supports only secure versions and configurations, with no fallback to insecure versions or algorithms. Production logs show clients connecting with these.",
+      "references": [
+        "pci-dss-4"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "PCI-12.3.3-INV",
+      "title": "Inventory of cipher suites, protocols, keys and certificates",
+      "severity": "medium",
+      "type": "crypto-inventory",
+      "message": "Requirement 12.3.3 needs an up-to-date list of cipher suites and protocols and where they are used; 4.2.1.1 needs an inventory of trusted keys and certificates. The CBOM is evidence for both, for the code you scanned, and for the production logs you added with --logs.",
+      "references": [
+        "pci-dss-4"
+      ]
+    },
+    {
+      "id": "PCI-6.3.2",
+      "title": "Inventory of software components",
+      "severity": "medium",
+      "type": "sbom-present",
+      "message": "Requirement 6.3.2 asks for an inventory of bespoke and custom software and the third-party components in it, to support vulnerability and patch management. An SBOM covers this.",
+      "references": [
+        "pci-dss-4"
+      ]
+    }
+  ]
+}

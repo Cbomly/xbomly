@@ -1,0 +1,55 @@
+{
+  "id": "au",
+  "name": "Australia: ASD Information Security Manual, post-quantum transition",
+  "version": "2026.11",
+  "jurisdiction": "AU",
+  "review_status": "stable",
+  "summary": "For vendors selling to Australian government and organisations that follow the ISM.",
+  "extends": [
+    "baseline"
+  ],
+  "references": {
+    "asd-planning-pqc": {
+      "title": "Planning for post-quantum cryptography",
+      "issuer": "Australian Signals Directorate (ASD), Australian Cyber Security Centre",
+      "date": "2025-09-22",
+      "url": "https://www.cyber.gov.au/business-government/secure-design/planning-for-post-quantum-cryptography",
+      "status": "guidance backed by the ISM. Refined plan by end of 2026; transition started (critical systems first) by end of 2028; transition complete and traditional asymmetric crypto no longer used by end of 2030. Recommends a CBOM for the inventory.",
+      "deadline": "Plan by end of 2026; start by end of 2028 (critical systems first); complete by end of 2030",
+      "verified": "2026-11-30"
+    },
+    "asd-ism": {
+      "title": "Information Security Manual (ISM), Guidelines for cryptography",
+      "issuer": "ASD",
+      "date": "2025",
+      "url": "https://www.cyber.gov.au/ism",
+      "status": "framework; lists ASD-approved algorithms and parameter sets (not quoted in this pack)",
+      "deadline": "No fixed date, applies now"
+    }
+  },
+  "rules": [
+    {
+      "id": "AU-PQC-001",
+      "title": "Traditional asymmetric crypto: stop using it by end of 2030",
+      "severity": "high",
+      "message": "The ISM recommends ceasing use of traditional asymmetric cryptography (RSA, DH, ECDH, ECDSA) by the end of 2030, Critical systems should start moving by the end of 2028.",
+      "due": "End of 2030 (critical systems start by end of 2028)",
+      "references": [
+        "asd-planning-pqc",
+        "asd-ism"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "AU-CBOM-001",
+      "title": "Cryptographic inventory (CBOM) produced",
+      "severity": "medium",
+      "type": "crypto-inventory",
+      "message": "ASD names a cryptographic bill of materials (CBOM) as an effective way to inventory cryptographic dependencies, the first step of its plan.",
+      "references": [
+        "asd-planning-pqc"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+name: False positive
+description: Xbomly reported cryptography that isn't there, or got its type, size or status wrong.
+labels: ["false positive"]
+body:
+  - type: markdown
+    attributes:
+      value: Leave out secrets, private keys and customer data. A short snippet that shows the pattern is enough.
+  - type: input
+    id: version
+    attributes:
+      label: Xbomly version
+      description: The output of `xbomly --version`
+      placeholder: "0.16.9"
+    validations:
+      required: true
+  - type: input
+    id: finding
+    attributes:
+      label: The finding
+      description: The algorithm and rule as Xbomly showed them
+      placeholder: "RSA-1024 at src/auth.py:42, BASE-K-002"
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: The code, configuration or file it came from
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What it really is
+      description: For example "a test fixture", "AES-256, not AES-128" or "not cryptography at all".
+    validations:
+      required: true

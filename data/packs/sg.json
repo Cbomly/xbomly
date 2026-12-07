@@ -1,0 +1,57 @@
+{
+  "id": "sg",
+  "name": "Singapore: MAS quantum-safe migration (advisory and proposed timelines)",
+  "version": "2026.11",
+  "jurisdiction": "SG",
+  "review_status": "stable",
+  "summary": "For vendors selling to banks, insurers and other financial institutions regulated by MAS.",
+  "extends": [
+    "baseline"
+  ],
+  "references": {
+    "mas-quantum-advisory": {
+      "title": "Advisory on Addressing the Cybersecurity Risks Associated with Quantum (MAS/TCRS/2024/01)",
+      "issuer": "Monetary Authority of Singapore (MAS)",
+      "date": "2024-02-20",
+      "url": "https://www.mas.gov.sg/-/media/mas-media-library/regulation/circulars/trpd/mas-quantum-advisory/mas-quantum-advisory.pdf",
+      "status": "advisory to all financial institutions: maintain an inventory of cryptographic solutions (algorithm, key length, owner, system), and work with IT vendors, \"requesting that vendors provide quantum-resistant solutions when they become commercially available\"",
+      "deadline": "No fixed date, applies now",
+      "verified": "2026-11-30"
+    },
+    "mas-p019-2026": {
+      "title": "Consultation Paper on Quantum-Safe Migration Guidance and Timelines for the Financial Sector (P019-2026)",
+      "issuer": "MAS",
+      "date": "2026-11",
+      "url": "https://www.mas.gov.sg/-/media/mas-media-library/publications/consultations/trpd/2026/p019-2026-november-2026-consultation-paper-on-quantumsafe-migration-guidance-and-timelines-for-the-f.pdf",
+      "status": "PROPOSED supervisory expectations, not legally binding. Plan by 2027-12-31; critical systems by 2030-12-31; all systems by 2034-12-31. CII owners and D-SIBs submit plans by 2027-06-30 and migrate CII by 2029-12-31. New systems must support quantum-safe algorithms or be upgradable.",
+      "deadline": "Proposed: plan by 2027-12-31; critical systems by 2030-12-31; all by 2034-12-31",
+      "verified": "2026-11-30"
+    }
+  },
+  "rules": [
+    {
+      "id": "SG-PQC-001",
+      "title": "Quantum-vulnerable crypto in systems sold to Singapore financial institutions",
+      "severity": "high",
+      "message": "MAS proposes that financial institutions migrate critical systems to quantum-safe crypto by 31 December 2030 and all systems by 31 December 2034, and that new systems support quantum-safe algorithms or can be upgraded to them. Institutions are expected to align vendors' roadmaps with these dates.",
+      "due": "2030-12-31 (critical, proposed), 2034-12-31 (all, proposed)",
+      "references": [
+        "mas-p019-2026",
+        "mas-quantum-advisory"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "SG-CBOM-001",
+      "title": "Cryptographic inventory (CBOM) produced",
+      "severity": "medium",
+      "type": "crypto-inventory",
+      "message": "MAS asks institutions for a comprehensive inventory of cryptographic assets (algorithms, key lengths, protocols, systems and dependencies), so they will ask you what your product uses.",
+      "references": [
+        "mas-quantum-advisory",
+        "mas-p019-2026"
+      ]
+    }
+  ]
+}

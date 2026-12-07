@@ -1,0 +1,86 @@
+{
+  "id": "us-fda",
+  "name": "US medical devices: FD&C Act section 524B and FDA premarket cybersecurity guidance",
+  "version": "2026.11",
+  "jurisdiction": "US",
+  "review_status": "stable",
+  "summary": "For makers of software and connected medical devices (\"cyber devices\") sold in the US, and their software suppliers.",
+  "extends": [
+    "baseline"
+  ],
+  "references": {
+    "fdca-524b": {
+      "title": "FD&C Act section 524B: Ensuring cybersecurity of devices (added by section 3305 of the Food and Drug Omnibus Reform Act of 2022)",
+      "issuer": "US Congress",
+      "date": "2022-12-29",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-27/html/2025-11669.htm",
+      "status": "statute, effective 2023-03-29 for premarket submissions for cyber devices: \"provide an SBOM, including commercial, open-source, and off-the-shelf software components\"",
+      "deadline": "No fixed date, applies now (since 2023-03-29)",
+      "verified": "2026-11-30"
+    },
+    "fda-premarket-cyber": {
+      "title": "Cybersecurity in Medical Devices: Quality Management System Considerations and Content of Premarket Submissions",
+      "issuer": "US FDA",
+      "date": "2026-02-03",
+      "url": "https://www.fda.gov/media/119933/download",
+      "status": "final guidance (supersedes the 2025-06-27 version). SBOM in machine-readable format, with each component's level of support, end-of-support date and known vulnerabilities.",
+      "deadline": "No fixed date, applies now (each premarket submission)",
+      "verified": "2026-11-30"
+    },
+    "nist-ir-8547": {
+      "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards",
+      "issuer": "NIST",
+      "date": "2026-10",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+      "status": "guidance: quantum-vulnerable public-key algorithms deprecated after 2030, disallowed after 2035",
+      "deadline": "Deprecated after 2030, disallowed after 2035",
+      "verified": "2026-11-30"
+    }
+  },
+  "rules": [
+    {
+      "id": "FDA-PQC-001",
+      "title": "Quantum-vulnerable crypto in a long-lived device",
+      "severity": "medium",
+      "message": "FDA sets no post-quantum dates, but devices often stay in service 10 to 20 years, past NIST's 2035 cut-off for RSA and elliptic curves. FDA counts a change of encryption algorithm as a change that can affect cybersecurity, so plan for it now.",
+      "due": "Before 2035 for devices still in service",
+      "references": [
+        "fda-premarket-cyber",
+        "nist-ir-8547"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "FDA-SBOM-001",
+      "title": "Software bill of materials (SBOM) produced",
+      "severity": "critical",
+      "type": "sbom-present",
+      "message": "Section 524B requires an SBOM in every premarket submission for a cyber device, covering commercial, open-source and off-the-shelf components.",
+      "references": [
+        "fdca-524b",
+        "fda-premarket-cyber"
+      ]
+    },
+    {
+      "id": "FDA-SBOM-002",
+      "title": "SBOM component data",
+      "severity": "medium",
+      "type": "sbom-fields",
+      "message": "FDA asks for a machine-readable SBOM and, for each component, its level of support, end-of-support date and known vulnerabilities, which you fill in.",
+      "references": [
+        "fda-premarket-cyber"
+      ]
+    },
+    {
+      "id": "FDA-SBOM-003",
+      "title": "Dependency relationships recorded",
+      "severity": "low",
+      "type": "dependencies-present",
+      "message": "Dependencies show reviewers which parts of the device a vulnerable component affects.",
+      "references": [
+        "fda-premarket-cyber"
+      ]
+    }
+  ]
+}

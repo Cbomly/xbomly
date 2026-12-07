@@ -1,0 +1,433 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:f26c77a8-2546-4232-8aa5-e16d58f2c4f3",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-07T13:25:16Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "xbomly",
+          "version": "0.16.8",
+          "externalReferences": [
+            {
+              "type": "website",
+              "url": "https://xbomly.com"
+            }
+          ]
+        }
+      ]
+    },
+    "component": {
+      "type": "device",
+      "bom-ref": "root",
+      "name": "hw-app"
+    },
+    "properties": [
+      {
+        "name": "xbomly:bom-kind",
+        "value": "hbom"
+      },
+      {
+        "name": "xbomly:firmware-signing",
+        "value": "RSA 3072 (sdkconfig.defaults:3)"
+      },
+      {
+        "name": "xbomly:firmware-signing",
+        "value": "ECDSA P-256 (boot/mcuboot.conf:1)"
+      },
+      {
+        "name": "xbomly:firmware-signing",
+        "value": "RSA 2048 (boot/image.its:5)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "device",
+      "name": "esp32-s3-devkitc-1",
+      "bom-ref": "hw/device/13a542a90ea2",
+      "properties": [
+        {
+          "name": "xbomly:hardware-kind",
+          "value": "board"
+        },
+        {
+          "name": "xbomly:found-by",
+          "value": "PlatformIO"
+        },
+        {
+          "name": "xbomly:platform",
+          "value": "espressif32"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "platformio.ini",
+            "line": 3
+          }
+        ]
+      }
+    },
+    {
+      "type": "device",
+      "name": "Example Sensor Hub rev B",
+      "bom-ref": "hw/device/823a7c0caa72",
+      "properties": [
+        {
+          "name": "xbomly:hardware-kind",
+          "value": "board"
+        },
+        {
+          "name": "xbomly:found-by",
+          "value": "Device tree"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "dts/board.dts",
+            "line": 3
+          }
+        ]
+      }
+    },
+    {
+      "type": "device",
+      "name": "ESP32-S3",
+      "bom-ref": "hw/device/baed585a3e1f",
+      "manufacturer": {
+        "name": "Espressif"
+      },
+      "properties": [
+        {
+          "name": "xbomly:hardware-kind",
+          "value": "mcu"
+        },
+        {
+          "name": "xbomly:found-by",
+          "value": "ESP-IDF"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sdkconfig.defaults",
+            "line": 1
+          }
+        ]
+      }
+    },
+    {
+      "type": "device",
+      "name": "STM32F407VGTx",
+      "bom-ref": "hw/device/99ce3e97ac67",
+      "manufacturer": {
+        "name": "STMicroelectronics"
+      },
+      "properties": [
+        {
+          "name": "xbomly:hardware-kind",
+          "value": "mcu"
+        },
+        {
+          "name": "xbomly:found-by",
+          "value": "STM32CubeMX"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "hw/controller.ioc",
+            "line": 2
+          }
+        ]
+      }
+    },
+    {
+      "type": "device",
+      "name": "Microchip ATECC608 secure element",
+      "bom-ref": "hw/device/21683d49e32c",
+      "manufacturer": {
+        "name": "Microchip"
+      },
+      "properties": [
+        {
+          "name": "xbomly:hardware-kind",
+          "value": "secure-element"
+        },
+        {
+          "name": "xbomly:found-by",
+          "value": "Device tree, code"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "dts/board.dts",
+            "line": 7
+          },
+          {
+            "location": "src/secure.c",
+            "line": 1
+          }
+        ]
+      }
+    },
+    {
+      "type": "firmware",
+      "name": "app.uf2",
+      "bom-ref": "hw/firmware/cb90f5982fa1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a9064d1e7452341e3f8c050e9c75c51891e1c0cbe7ce2660263caab5b1a77c1f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xbomly:firmware-format",
+          "value": "UF2"
+        },
+        {
+          "name": "xbomly:size-bytes",
+          "value": "512"
+        },
+        {
+          "name": "xbomly:target",
+          "value": "Espressif ESP32-S3"
+        },
+        {
+          "name": "xbomly:confidence",
+          "value": "high"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "firmware/app.uf2"
+          }
+        ]
+      }
+    },
+    {
+      "type": "firmware",
+      "name": "zephyr.signed.bin",
+      "bom-ref": "hw/firmware/181ab178157a",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "40b802c1fbbba0ae0ae700379a2d8686a1dcc697ddd1074c0691b3ab5a8c8d8a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xbomly:firmware-format",
+          "value": "MCUboot signed image"
+        },
+        {
+          "name": "xbomly:size-bytes",
+          "value": "212"
+        },
+        {
+          "name": "xbomly:confidence",
+          "value": "high"
+        },
+        {
+          "name": "xbomly:signature-algorithm",
+          "value": "ECDSA P-256"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "firmware/zephyr.signed.bin"
+          }
+        ]
+      }
+    },
+    {
+      "type": "device",
+      "name": "Parts list: hw/board.kicad_sch",
+      "bom-ref": "hw/assembly/6b33e7ebd985",
+      "properties": [
+        {
+          "name": "xbomly:parts",
+          "value": "1"
+        },
+        {
+          "name": "xbomly:placed",
+          "value": "1"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "hw/board.kicad_sch"
+          }
+        ]
+      },
+      "components": [
+        {
+          "type": "device",
+          "name": "RC0603FR-074K7L",
+          "bom-ref": "hw/part/bd07f566fd15",
+          "description": "4k7",
+          "properties": [
+            {
+              "name": "xbomly:mpn",
+              "value": "RC0603FR-074K7L"
+            },
+            {
+              "name": "xbomly:quantity",
+              "value": "1"
+            },
+            {
+              "name": "xbomly:references",
+              "value": "R10"
+            },
+            {
+              "name": "xbomly:footprint",
+              "value": "Resistor_SMD:R_0603"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "name": "Parts list: hw/bom.csv",
+      "bom-ref": "hw/assembly/77cd04521828",
+      "properties": [
+        {
+          "name": "xbomly:parts",
+          "value": "3"
+        },
+        {
+          "name": "xbomly:placed",
+          "value": "5"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "hw/bom.csv"
+          }
+        ]
+      },
+      "components": [
+        {
+          "type": "device",
+          "name": "ATECC608B-SSHDA-T",
+          "bom-ref": "hw/part/12b6ba3e914a",
+          "manufacturer": {
+            "name": "Microchip"
+          },
+          "description": "ATECC608B",
+          "properties": [
+            {
+              "name": "xbomly:mpn",
+              "value": "ATECC608B-SSHDA-T"
+            },
+            {
+              "name": "xbomly:quantity",
+              "value": "1"
+            },
+            {
+              "name": "xbomly:references",
+              "value": "U1"
+            },
+            {
+              "name": "xbomly:footprint",
+              "value": "SOIC-8"
+            },
+            {
+              "name": "xbomly:security-chip",
+              "value": "Microchip ATECC608 secure element"
+            }
+          ]
+        },
+        {
+          "type": "device",
+          "name": "RC0402FR-0710KL",
+          "bom-ref": "hw/part/01d7e3bce768",
+          "manufacturer": {
+            "name": "Yageo"
+          },
+          "description": "10k",
+          "properties": [
+            {
+              "name": "xbomly:mpn",
+              "value": "RC0402FR-0710KL"
+            },
+            {
+              "name": "xbomly:quantity",
+              "value": "3"
+            },
+            {
+              "name": "xbomly:references",
+              "value": "R1, R2, R3"
+            },
+            {
+              "name": "xbomly:footprint",
+              "value": "0402"
+            }
+          ]
+        },
+        {
+          "type": "device",
+          "name": "ESP32-S3-WROOM-1-N8",
+          "bom-ref": "hw/part/4c5fbd4474a0",
+          "manufacturer": {
+            "name": "Espressif"
+          },
+          "description": "ESP32-S3",
+          "properties": [
+            {
+              "name": "xbomly:mpn",
+              "value": "ESP32-S3-WROOM-1-N8"
+            },
+            {
+              "name": "xbomly:quantity",
+              "value": "1"
+            },
+            {
+              "name": "xbomly:references",
+              "value": "U2"
+            },
+            {
+              "name": "xbomly:footprint",
+              "value": "QFN-56"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "root",
+      "dependsOn": [
+        "hw/device/13a542a90ea2",
+        "hw/device/823a7c0caa72",
+        "hw/device/baed585a3e1f",
+        "hw/device/99ce3e97ac67",
+        "hw/device/21683d49e32c",
+        "hw/firmware/cb90f5982fa1",
+        "hw/firmware/181ab178157a",
+        "hw/assembly/6b33e7ebd985",
+        "hw/assembly/77cd04521828"
+      ]
+    },
+    {
+      "ref": "hw/firmware/cb90f5982fa1",
+      "dependsOn": [
+        "hw/device/baed585a3e1f"
+      ]
+    }
+  ]
+}

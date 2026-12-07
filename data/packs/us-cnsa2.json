@@ -1,0 +1,99 @@
+{
+  "id": "us-cnsa2",
+  "name": "US national security systems: NSA CNSA 2.0",
+  "version": "2026.11",
+  "jurisdiction": "US",
+  "review_status": "stable",
+  "summary": "For vendors whose products go into US national security systems (defence, intelligence, their contractors).",
+  "extends": [
+    "us"
+  ],
+  "references": {
+    "cnsa2-faq": {
+      "title": "The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ, version 2.1",
+      "issuer": "NSA",
+      "date": "2024-12",
+      "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF",
+      "status": "mandatory for national security systems. Algorithms: ML-KEM-1024, ML-DSA-87, LMS or XMSS, AES-256, SHA-384 or SHA-512; SLH-DSA \"is not approved for any use in NSS\". \"CNSSP 15 states that by January 1, 2027, all new acquisitions for NSS will be required to be CNSA 2.0 compliant\"; equipment that cannot support CNSA 2.0 phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31; all NSS quantum-resistant by 2035.",
+      "deadline": "New acquisitions from 2027-01-01; phase-out by 2030-12-31; mandated by 2031-12-31",
+      "verified": "2026-11-30"
+    },
+    "nsa-2026-12-accelerate": {
+      "title": "NSA advises immediate transition to post-quantum cryptography to protect nation",
+      "issuer": "NSA",
+      "date": "2026-12-02",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "status": "advice to National Security Systems owners, operators and vendors to \"immediately accelerate\" the move to post-quantum cryptography, after frontier AI companies disclosed discoveries that affect the security of some cryptography in use. Asks for an inventory of cryptographic dependencies (public-key algorithms, signatures, firmware validation), quantum-resistant firmware signatures and roots of trust, and CNSA 2.0 in acquisitions. No new dates or algorithm changes to CNSA 2.0.",
+      "deadline": "No new dates; CNSA 2.0 dates unchanged",
+      "verified": "2026-12-07"
+    }
+  },
+  "rules": [
+    {
+      "id": "CNSA-001",
+      "title": "Quantum-vulnerable signatures (CNSA 2.0 required for new acquisitions from 2027)",
+      "severity": "high",
+      "message": "New national security system acquisitions must be CNSA 2.0 compliant from 1 January 2027. Equipment that cannot support CNSA 2.0 must be phased out by 31 December 2030.",
+      "due": "2027-01-01 (new acquisitions), 2030-12-31 (phase-out)",
+      "references": [
+        "cnsa2-faq"
+      ]
+    },
+    {
+      "id": "CNSA-002",
+      "title": "Quantum-vulnerable key exchange (CNSA 2.0 requires ML-KEM-1024)",
+      "severity": "high",
+      "message": "CNSA 2.0 key establishment is ML-KEM-1024. New acquisitions must comply from 1 January 2027, CNSA 2.0 algorithms are mandated by 31 December 2031, and all national security systems should be quantum-resistant by 2035.",
+      "due": "2027-01-01 (new acquisitions), 2031-12-31 (mandated)",
+      "references": [
+        "cnsa2-faq"
+      ]
+    },
+    {
+      "id": "CNSA-003",
+      "title": "AES-128 is below the CNSA 2.0 requirement",
+      "severity": "medium",
+      "message": "CNSA 2.0 requires 256-bit AES keys for all classification levels.",
+      "references": [
+        "cnsa2-faq"
+      ]
+    },
+    {
+      "id": "CNSA-004",
+      "title": "SHA-256 is below the CNSA 2.0 requirement",
+      "severity": "low",
+      "message": "CNSA 2.0 hashing is SHA-384 or SHA-512.",
+      "references": [
+        "cnsa2-faq"
+      ]
+    },
+    {
+      "id": "CNSA-005",
+      "title": "SLH-DSA is not part of CNSA 2.0",
+      "severity": "medium",
+      "message": "SLH-DSA is a NIST standard but NSA says it is not approved for any use in national security systems.",
+      "references": [
+        "cnsa2-faq"
+      ]
+    },
+    {
+      "id": "CNSA-006",
+      "title": "Post-quantum algorithm found: confirm the CNSA 2.0 parameter set",
+      "severity": "info",
+      "message": "CNSA 2.0 requires ML-KEM-1024 and ML-DSA-87. The scanner does not always see the parameter set.",
+      "references": [
+        "cnsa2-faq"
+      ]
+    },
+    {
+      "id": "CNSA-007",
+      "title": "Stateful hash-based signatures in use",
+      "severity": "info",
+      "message": "LMS and XMSS are approved in CNSA 2.0 (the multi-tree HSS and XMSS^MT variants are not).",
+      "references": [
+        "cnsa2-faq"
+      ]
+    }
+  ],
+  "checks": []
+}

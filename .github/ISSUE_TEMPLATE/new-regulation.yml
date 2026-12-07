@@ -1,0 +1,39 @@
+name: New regulation or correction
+description: Ask us to track a regulation or standard, or report an error in the rule-pack data.
+labels: ["regulation"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Regulation or standard
+      placeholder: "Name, issuer and document number"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Link to the official text
+      description: The regulator's or standard body's own page or PDF, not a news story.
+    validations:
+      required: true
+  - type: input
+    id: jurisdiction
+    attributes:
+      label: Country, region or sector
+      placeholder: "EU, India, payments"
+  - type: textarea
+    id: requirement
+    attributes:
+      label: What it asks of software vendors, and by when
+      description: Quote the official text where you can, with section numbers.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Is this
+      options:
+        - A regulation to add
+        - A correction to existing data
+    validations:
+      required: true

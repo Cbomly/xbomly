@@ -1,0 +1,57 @@
+{
+  "id": "jp",
+  "name": "Japan: government post-quantum migration by 2035 and FSA guidance for banks",
+  "version": "2026.11",
+  "jurisdiction": "JP",
+  "review_status": "stable",
+  "summary": "For vendors selling to Japanese government agencies and deposit-taking financial institutions.",
+  "extends": [
+    "baseline"
+  ],
+  "references": {
+    "nco-pqc-interim": {
+      "title": "Migration to post-quantum cryptography in government agencies: interim summary, draft (政府機関等における耐量子計算機暗号（PQC）への移行について（中間とりまとめ）（案）)",
+      "issuer": "Inter-ministerial liaison meeting on PQC in government agencies, Cabinet Secretariat (National Cybersecurity Office)",
+      "date": "2025-11",
+      "url": "https://www.cas.go.jp/jp/seisaku/pqc/dai2/shiryo1.pdf",
+      "status": "government policy target: \"in principle, migrate to PQC by around 2035\" (section 4(1)); ministries draw up a roadmap in FY2026; agencies should consider building a crypto inventory (section 5).",
+      "deadline": "Migrate by around 2035",
+      "verified": "2026-11-30"
+    },
+    "fsa-pqc-report": {
+      "title": "Report of the study group on deposit-taking financial institutions' response to post-quantum cryptography",
+      "issuer": "Financial Services Agency (FSA)",
+      "date": "2024-11-26",
+      "url": "https://www.fsa.go.jp/singi/pqc/houkokusyo.pdf",
+      "status": "study group report: high-priority systems able to use PQC by the mid-2030s; inventory crypto use regularly",
+      "deadline": "High-priority systems by the mid-2030s",
+      "verified": "2026-11-30"
+    }
+  },
+  "rules": [
+    {
+      "id": "JP-PQC-001",
+      "title": "Quantum-vulnerable crypto: Japanese government target 2035",
+      "severity": "high",
+      "message": "Japan's government targets PQC migration of its agencies' systems by around 2035, earlier for long-retention sensitive data. The FSA asks banks to make PQC available on high-priority systems by the mid-2030s.",
+      "due": "2035 (government); mid-2030s (banks)",
+      "references": [
+        "nco-pqc-interim",
+        "fsa-pqc-report"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "JP-CBOM-001",
+      "title": "Cryptographic inventory (CBOM) produced",
+      "severity": "medium",
+      "type": "crypto-inventory",
+      "message": "The government interim summary and the FSA report both recommend a crypto inventory (クリプト・インベントリ) listing the crypto modules and methods in use.",
+      "references": [
+        "nco-pqc-interim",
+        "fsa-pqc-report"
+      ]
+    }
+  ]
+}

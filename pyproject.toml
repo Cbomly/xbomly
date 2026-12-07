@@ -1,0 +1,17 @@
+# Only for the pre-commit hook: pre-commit installs this folder, which pulls in xbomly from PyPI.
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xbomly-pre-commit"
+version = "1.0.0"
+description = "pre-commit hook that runs the Xbomly CBOM scanner"
+requires-python = ">=3.10"
+dependencies = ["xbomly"]
+
+[project.scripts]
+xbomly-pre-commit = "pre_commit_hook:main"
+
+[tool.setuptools]
+packages = ["pre_commit_hook"]

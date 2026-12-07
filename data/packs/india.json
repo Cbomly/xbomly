@@ -1,0 +1,173 @@
+{
+  "id": "india",
+  "name": "India: CERT-In BOM guidelines and Directions, SEBI CSCRF, DPDP Rules and the DST quantum-safe roadmap",
+  "version": "2026.12",
+  "jurisdiction": "IN",
+  "review_status": "stable",
+  "summary": "For software vendors selling to Indian government, public sector, essential services and SEBI-regulated entities.",
+  "extends": [
+    "baseline"
+  ],
+  "references": {
+    "certin-bom-v2": {
+      "title": "Technical Guidelines on SBOM, QBOM & CBOM, AIBOM and HBOM, version 2.0",
+      "issuer": "CERT-In, Ministry of Electronics and Information Technology",
+      "date": "2025-07-09",
+      "url": "https://fsd.delhi.gov.in/sites/default/files/FS/circulars-orders/6technicalguidelines_on_bom.pdf",
+      "status": "guidelines. Organisations, particularly in the public sector, government and essential services, are encouraged to make SBOM a mandatory practice and to include SBOM requirements in all software procurement (Executive Summary; section 2.1). Lists 21 minimum SBOM fields (section 4.2) and minimum CBOM fields (section 8.3); formats SPDX or CycloneDX.",
+      "deadline": "No fixed date, applies now",
+      "verified": "2026-11-30"
+    },
+    "sebi-cscrf": {
+      "title": "Cybersecurity and Cyber Resilience Framework (CSCRF) for SEBI Regulated Entities, circular SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2024/113",
+      "issuer": "SEBI (Securities and Exchange Board of India)",
+      "date": "2024-08-20",
+      "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2024/1724326790365.pdf",
+      "status": "binding on regulated entities (issued under section 11(1) of the SEBI Act). \"SBOM shall be obtained for all new software procurements of core and critical activities\" (GV.SC standard 5). Compliance from 2025-01-01 or 2025-04-01 depending on the entity.",
+      "deadline": "No fixed date, applies now (since 2025)",
+      "verified": "2026-11-30"
+    },
+    "dst-pqc-roadmap": {
+      "title": "Implementation of Quantum Safe Ecosystem in India: Report of the Task Force",
+      "issuer": "Task Force under the Department of Science and Technology (DST), National Quantum Mission",
+      "date": "2026-02",
+      "url": "https://dst.gov.in/sites/default/files/Report_TaskForce_PQMigration_4Feb26%20%28v1%29.pdf",
+      "status": "not a regulatory mandate; regulators set sector timelines and buyers apply it through procurement. Milestones (section 7): foundations by 2027 (critical information infrastructure) and 2028 (enterprises); high-priority systems by 2028 and 2030; full PQC adoption by 2029 and 2033. CBOM submissions from vendors from FY 2027-28.",
+      "deadline": "CBOM from vendors from FY 2027-28; full PQC by 2029 (critical infrastructure) and 2033 (enterprises)",
+      "verified": "2026-11-30"
+    },
+    "dpdp-rules-2025": {
+      "title": "Digital Personal Data Protection Rules, 2025, rule 6 (reasonable security safeguards, under section 8(5) of the DPDP Act, 2023)",
+      "issuer": "Ministry of Electronics and Information Technology (MeitY)",
+      "date": "2025-11-13",
+      "url": "https://dpdpa.com/dpdparules/rule6.html",
+      "status": "binding on data fiduciaries once in force. Rule 6(1) minimum safeguards include \"encryption, obfuscation, masking or the use of virtual tokens\" (a); \"appropriate logs, monitoring and review\" of access to personal data (c); and keeping \"such logs and personal data for a period of one year\" (e). Failing to take reasonable safeguards can draw a penalty of up to 250 crore rupees (Schedule, item 1).",
+      "deadline": "13 May 2027 (data fiduciary duties start 18 months after notification)",
+      "verified": "2026-12-03 (rule text from a copy of the notification; the Gazette PDF on meity.gov.in could not be loaded)"
+    },
+    "certin-directions-2022": {
+      "title": "Directions under section 70B(6) of the IT Act, 2000 relating to information security practices, No. 20(3)/2022-CERT-In",
+      "issuer": "CERT-In, Ministry of Electronics and Information Technology",
+      "date": "2022-04-28",
+      "url": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf",
+      "status": "binding on service providers, intermediaries, data centres, body corporates and government organisations. (i) connect to the NTP servers of NIC or NPL \"or with NTP servers traceable to these NTP servers\"; (ii) report incidents \"within 6 hours\"; (iv) \"enable logs of all their ICT systems and maintain them securely for a rolling period of 180 days\" within Indian jurisdiction. CERT-In's FAQ (May 2022, Q35) says logs may also be stored outside India if they can be produced to CERT-In in reasonable time.",
+      "deadline": "No fixed date, applies now (since June 2022)",
+      "verified": "2026-12-03"
+    },
+    "certin-ciad-2026-0063": {
+      "title": "Advancing Cryptographic Security in the Era of Artificial Intelligence (AI) and Quantum Computing, CIAD-2026-0063",
+      "issuer": "CERT-In",
+      "date": "2026-12-04",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0063",
+      "status": "advisory, severity Critical, aimed at organisations, \"particularly those operating Critical Information Infrastructure (CII)\", website operators, hosting providers and CAs. Treats RSA, Diffie-Hellman and ECC as quantum-vulnerable. Names ML-KEM-1024 for VPN, remote access, service-to-service mTLS and partner links; X25519MLKEM768 for browser-facing sites and APIs; ML-DSA-87 for new internal roots and CAs, document signing and identity tokens; LMS (SHA-256/192 preferred) or XMSS for firmware and code signing; AES-256; SHA-384 or SHA-512. Says to \"Migrate website and server keys away from ECDSA P-256\" and to \"Formulate time-bound migration strategies\". No calendar dates.",
+      "deadline": "No fixed date (phased: immediate, near, mid and long term)",
+      "verified": "2026-12-07"
+    }
+  },
+  "rules": [
+    {
+      "id": "IN-PQC-001",
+      "title": "Quantum-vulnerable crypto must appear in your CBOM and migration plan",
+      "severity": "high",
+      "message": "The DST task force roadmap asks buyers to require CBOM submissions from vendors starting FY 2027-28 and to add PQC readiness to procurement. CERT-In's BOM guidelines v2.0 define what a CBOM contains.",
+      "due": "FY 2027-28 (Apr 2027 to Mar 2028)",
+      "references": [
+        "dst-pqc-roadmap",
+        "certin-bom-v2"
+      ]
+    },
+    {
+      "id": "IN-PQC-002",
+      "title": "Quantum-vulnerable digital signatures (first in line for migration)",
+      "severity": "high",
+      "message": "The roadmap's first milestone (critical information infrastructure by 2027, enterprises by 2028) says to begin adopting PQC or hybrid signatures for critical software and systems. The second milestone mandates PQC-capable digital signatures.",
+      "due": "2027 (critical infrastructure), 2028 (enterprises)",
+      "references": [
+        "dst-pqc-roadmap"
+      ]
+    },
+    {
+      "id": "IN-PQC-003",
+      "title": "Quantum-vulnerable key exchange (harvest now, decrypt later)",
+      "severity": "high",
+      "message": "Traffic and data protected by RSA or (EC)DH key exchange can be recorded today and decrypted once quantum computers arrive. The roadmap expects high-priority systems migrated by 2028 in critical information infrastructure and by 2030 in enterprises.",
+      "due": "2028 (critical infrastructure), 2030 (enterprises)",
+      "references": [
+        "dst-pqc-roadmap"
+      ]
+    },
+    {
+      "id": "IN-DPDP-6A",
+      "title": "Broken cryptography where personal data may be protected",
+      "severity": "high",
+      "message": "DPDP Rules 2025, rule 6(1)(a), lists encryption, obfuscation, masking or virtual tokens among the minimum safeguards for personal data. Encryption or hashing with a broken algorithm (MD5, SHA-1, DES, RC4 and similar) is unlikely to count as a reasonable safeguard.",
+      "due": "13 May 2027",
+      "references": [
+        "dpdp-rules-2025"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "IN-CERTIN-LOG",
+      "title": "Logs kept for 180 days",
+      "severity": "medium",
+      "type": "log-retention",
+      "message": "CERT-In's directions ask for logs of all ICT systems to be kept securely for a rolling 180 days. This checks the retention settings written in the scanned files (logrotate, journald, cloud log groups, Loki). It is only shown when such settings are found.",
+      "references": [
+        "certin-directions-2022"
+      ]
+    },
+    {
+      "id": "IN-DPDP-LOG",
+      "title": "Access logs kept for one year",
+      "severity": "low",
+      "type": "log-retention",
+      "message": "DPDP Rules 2025, rule 6(1)(c) and (e), ask for logs of access to personal data and for those logs to be kept for one year. Settings shorter than a year are listed; check whether they hold personal-data access logs. Only shown when retention settings are found.",
+      "references": [
+        "dpdp-rules-2025"
+      ]
+    },
+    {
+      "id": "IN-CERTIN-NTP",
+      "title": "Clocks synced to NIC or NPL time servers",
+      "severity": "low",
+      "type": "time-source",
+      "message": "CERT-In's directions ask for ICT system clocks to be synced with the NTP servers of NIC or NPL, or servers traceable to them. Entities spanning several countries may use another accurate standard time source. Only shown when time-server settings are found.",
+      "references": [
+        "certin-directions-2022"
+      ]
+    },
+    {
+      "id": "IN-SBOM-001",
+      "title": "Software bill of materials (SBOM) produced",
+      "severity": "high",
+      "type": "sbom-present",
+      "message": "CERT-In's guidelines ask buyers to require an SBOM in software procurement, and SEBI's CSCRF requires regulated entities to obtain an SBOM for all new software procurements of core and critical activities.",
+      "references": [
+        "certin-bom-v2",
+        "sebi-cscrf"
+      ]
+    },
+    {
+      "id": "IN-SBOM-002",
+      "title": "SBOM minimum data fields",
+      "severity": "medium",
+      "type": "sbom-fields",
+      "message": "CERT-In lists 21 minimum fields per component, including name, version, supplier, licence, checksum or hash and a unique identifier. This checks the ones a scanner can fill in; others (criticality, end-of-life date, patch status, usage restrictions) need your input.",
+      "references": [
+        "certin-bom-v2"
+      ]
+    },
+    {
+      "id": "IN-SBOM-003",
+      "title": "Dependency relationships recorded",
+      "severity": "low",
+      "type": "dependencies-present",
+      "message": "Component dependencies are one of CERT-In's minimum SBOM fields.",
+      "references": [
+        "certin-bom-v2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,602 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:f595aad3-46a4-47de-a959-03d68c3bccdb",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-07T13:25:15Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "xbomly",
+          "version": "0.16.8",
+          "externalReferences": [
+            {
+              "type": "website",
+              "url": "https://xbomly.com"
+            }
+          ]
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "root",
+      "name": "ai-app"
+    },
+    "properties": [
+      {
+        "name": "xbomly:bom-kind",
+        "value": "aibom"
+      },
+      {
+        "name": "xbomly:models",
+        "value": "8"
+      },
+      {
+        "name": "xbomly:models-with-gaps",
+        "value": "6"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "Hugging Face Transformers",
+      "bom-ref": "ai/library/c4231ec52f12",
+      "properties": [
+        {
+          "name": "xbomly:ai-library",
+          "value": "Hugging Face Transformers"
+        },
+        {
+          "name": "xbomly:ai-role",
+          "value": "framework"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "svc/chat.py",
+            "line": 3
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "name": "PyTorch",
+      "bom-ref": "ai/library/98a2e30eeb85",
+      "properties": [
+        {
+          "name": "xbomly:ai-library",
+          "value": "PyTorch"
+        },
+        {
+          "name": "xbomly:ai-role",
+          "value": "framework"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "requirements.txt",
+            "line": 1
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "name": "Vercel AI SDK",
+      "bom-ref": "ai/library/53abf792aef4",
+      "properties": [
+        {
+          "name": "xbomly:ai-library",
+          "value": "Vercel AI SDK"
+        },
+        {
+          "name": "xbomly:ai-role",
+          "value": "orchestration"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "web/pay.ts",
+            "line": 2
+          }
+        ]
+      }
+    },
+    {
+      "type": "machine-learning-model",
+      "name": "classifier.safetensors",
+      "bom-ref": "ai/model/2644341b118a",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7aee8cc816a0d763f8f75bde7c6f77f94e3300d1e1a5484c1aa85f52ef3a6371"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "models/classifier.safetensors"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "xbomly:ai-model-source",
+          "value": "file"
+        },
+        {
+          "name": "xbomly:model-format",
+          "value": "Safetensors"
+        },
+        {
+          "name": "xbomly:size-bytes",
+          "value": "33"
+        },
+        {
+          "name": "xbomly:aibom-missing",
+          "value": "architecture"
+        },
+        {
+          "name": "xbomly:aibom-missing",
+          "value": "license"
+        },
+        {
+          "name": "xbomly:aibom-missing",
+          "value": "training data"
+        },
+        {
+          "name": "xbomly:aibom-missing",
+          "value": "publisher"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "name": "model.pkl",
+      "bom-ref": "ai/model/a28192cfc562",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a9d4a58e6554dd0aadf83ff71f3749a93fe82d9486c5c0565fbd5c7b939806f0"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "models/legacy/model.pkl"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "xbomly:ai-model-source",
+          "value": "file"
+        },
+        {
+          "name": "xbomly:model-format",
+          "value": "Pickle (e.g. scikit-learn)"
+        },
+        {
+          "name": "xbomly:pickle-format",
+          "value": "true"
+        },
+        {
+          "name": "xbomly:unsafe-pickle-import",
+          "value": "os system"
+        },
+        {
+          "name": "xbomly:size-bytes",
+          "value": "43"
+        },
+        {
+          "name": "xbomly:aibom-missing",
+          "value": "architecture"
+        },
+        {
+          "name": "xbomly:aibom-missing",
+          "value": "license"
+        },
+        {
+          "name": "xbomly:aibom-missing",
+          "value": "training data"
+        },
+        {
+          "name": "xbomly:aibom-missing",
+          "value": "publisher"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "name": "model.safetensors",
+      "bom-ref": "ai/model/dc0c28bccdf6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a81d63a676fc4d398efc67e8bc3f3aac524925daeb345817cf707d5cd896b1ff"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "pedigree": {
+        "ancestors": [
+          {
+            "type": "machine-learning-model",
+            "name": "distilbert/distilbert-base-uncased"
+          }
+        ]
+      },
+      "modelCard": {
+        "bom-ref": "ai/model/dc0c28bccdf6/card",
+        "modelParameters": {
+          "task": "text-classification",
+          "architectureFamily": "distilbert",
+          "modelArchitecture": "DistilBertForSequenceClassification",
+          "datasets": [
+            {
+              "type": "dataset",
+              "name": "stanfordnlp/imdb"
+            }
+          ]
+        },
+        "properties": [
+          {
+            "name": "xbomly:parameters",
+            "value": "32"
+          },
+          {
+            "name": "xbomly:precision",
+            "value": "F16"
+          }
+        ]
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "models/sentiment/model.safetensors"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "xbomly:ai-model-source",
+          "value": "file"
+        },
+        {
+          "name": "xbomly:model-format",
+          "value": "Safetensors"
+        },
+        {
+          "name": "xbomly:size-bytes",
+          "value": "171"
+        },
+        {
+          "name": "xbomly:aibom-missing",
+          "value": "publisher"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "name": "pytorch_model.bin",
+      "bom-ref": "ai/model/bd6e9218800e",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4b5c6d0f2a7e8c1b9d3f6a2e5c8b1d4f7a0e3c6b9d2f5a8e1c4b7d0a3f6e9c2b"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "models/pytorch_model.bin"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "xbomly:ai-model-source",
+          "value": "file"
+        },
+        {
+          "name": "xbomly:model-format",
+          "value": "PyTorch"
+        },
+        {
+          "name": "xbomly:pickle-format",
+          "value": "true"
+        },
+        {
+          "name": "xbomly:size-bytes",
+          "value": "4920000000"
+        },
+        {
+          "name": "xbomly:aibom-missing",
+          "value": "architecture"
+        },
+        {
+          "name": "xbomly:aibom-missing",
+          "value": "license"
+        },
+        {
+          "name": "xbomly:aibom-missing",
+          "value": "training data"
+        },
+        {
+          "name": "xbomly:aibom-missing",
+          "value": "publisher"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "name": "tiny-chat.Q4_K_M.gguf",
+      "bom-ref": "ai/model/e758c803bf3d",
+      "supplier": {
+        "name": "Example Org"
+      },
+      "description": "Tiny Llama Chat",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2ca6e1cbe12acca8147d6d76b113f22eaa3f962cd75a82a3c743bde194a7171a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "modelCard": {
+        "bom-ref": "ai/model/e758c803bf3d/card",
+        "modelParameters": {
+          "architectureFamily": "llama",
+          "modelArchitecture": "llama"
+        },
+        "properties": [
+          {
+            "name": "xbomly:quantization",
+            "value": "Q4_K_M"
+          },
+          {
+            "name": "xbomly:context-length",
+            "value": "4096"
+          }
+        ]
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "models/tiny-chat.Q4_K_M.gguf"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "xbomly:ai-model-source",
+          "value": "file"
+        },
+        {
+          "name": "xbomly:model-format",
+          "value": "GGUF"
+        },
+        {
+          "name": "xbomly:size-bytes",
+          "value": "344"
+        },
+        {
+          "name": "xbomly:aibom-missing",
+          "value": "training data"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "name": "mistralai/Mistral-7B-Instruct-v0.3",
+      "bom-ref": "ai/model/5506d50c010b",
+      "supplier": {
+        "name": "mistralai"
+      },
+      "group": "mistralai",
+      "purl": "pkg:huggingface/mistralai/Mistral-7B-Instruct-v0.3",
+      "externalReferences": [
+        {
+          "type": "model-card",
+          "url": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "svc/chat.py",
+            "line": 7
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "xbomly:ai-model-source",
+          "value": "huggingface-hub"
+        },
+        {
+          "name": "xbomly:aibom-missing",
+          "value": "license"
+        },
+        {
+          "name": "xbomly:aibom-missing",
+          "value": "training data"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "name": "claude-sonnet-4-5",
+      "bom-ref": "ai/model/0810290b8f6f",
+      "supplier": {
+        "name": "Anthropic"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "web/pay.ts",
+            "line": 5
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "xbomly:ai-model-source",
+          "value": "hosted-api"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "name": "gpt-4o-mini",
+      "bom-ref": "ai/model/01d4dd33fb13",
+      "supplier": {
+        "name": "OpenAI"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "svc/chat.py",
+            "line": 6
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "xbomly:ai-model-source",
+          "value": "hosted-api"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "root",
+      "dependsOn": [
+        "ai/library/c4231ec52f12",
+        "ai/library/98a2e30eeb85",
+        "ai/library/53abf792aef4",
+        "ai/model/2644341b118a",
+        "ai/model/a28192cfc562",
+        "ai/model/dc0c28bccdf6",
+        "ai/model/bd6e9218800e",
+        "ai/model/e758c803bf3d",
+        "ai/model/5506d50c010b",
+        "ai/model/0810290b8f6f",
+        "ai/model/01d4dd33fb13",
+        "ai/service/7a5f09686956",
+        "ai/service/cec3430ba368",
+        "ai/service/9a216c9af683"
+      ]
+    },
+    {
+      "ref": "ai/model/5506d50c010b",
+      "dependsOn": [
+        "ai/service/7a5f09686956"
+      ]
+    },
+    {
+      "ref": "ai/model/0810290b8f6f",
+      "dependsOn": [
+        "ai/service/cec3430ba368"
+      ]
+    },
+    {
+      "ref": "ai/model/01d4dd33fb13",
+      "dependsOn": [
+        "ai/service/9a216c9af683"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "bom-ref": "ai/service/7a5f09686956",
+      "provider": {
+        "name": "Hugging Face"
+      },
+      "name": "Hugging Face Hub",
+      "endpoints": [
+        "https://huggingface.co"
+      ],
+      "x-trust-boundary": true,
+      "data": [
+        {
+          "flow": "inbound",
+          "classification": "model weights"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xbomly:ai-model",
+          "value": "mistralai/Mistral-7B-Instruct-v0.3"
+        }
+      ]
+    },
+    {
+      "bom-ref": "ai/service/cec3430ba368",
+      "provider": {
+        "name": "Anthropic"
+      },
+      "name": "Anthropic API",
+      "endpoints": [
+        "https://api.anthropic.com"
+      ],
+      "x-trust-boundary": true,
+      "data": [
+        {
+          "flow": "bi-directional",
+          "classification": "prompts and model output"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xbomly:ai-model",
+          "value": "claude-sonnet-4-5"
+        }
+      ]
+    },
+    {
+      "bom-ref": "ai/service/9a216c9af683",
+      "provider": {
+        "name": "OpenAI"
+      },
+      "name": "OpenAI API",
+      "endpoints": [
+        "https://api.openai.com"
+      ],
+      "x-trust-boundary": true,
+      "data": [
+        {
+          "flow": "bi-directional",
+          "classification": "prompts and model output"
+        }
+      ],
+      "properties": [
+        {
+          "name": "xbomly:ai-model",
+          "value": "gpt-4o-mini"
+        }
+      ]
+    }
+  ]
+}

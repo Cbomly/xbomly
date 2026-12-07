@@ -1,0 +1,56 @@
+{
+  "id": "uk",
+  "name": "United Kingdom: NCSC post-quantum migration timelines",
+  "version": "2026.11",
+  "jurisdiction": "GB",
+  "review_status": "stable",
+  "summary": "For vendors selling to UK government, critical national infrastructure and large organisations following NCSC guidance.",
+  "extends": [
+    "baseline"
+  ],
+  "references": {
+    "ncsc-pqc-timelines": {
+      "title": "Timelines for migration to post-quantum cryptography",
+      "issuer": "National Cyber Security Centre (NCSC)",
+      "date": "2025-03-20",
+      "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+      "status": "guidance. 2028: finish discovery and assessment, make an initial plan and tell suppliers what you need; 2031: finish highest-priority migrations; 2035: complete migration.",
+      "deadline": "Plan by 2028; priority migrations by 2031; complete by 2035",
+      "verified": "2026-11-30"
+    }
+  },
+  "rules": [
+    {
+      "id": "UK-PQC-001",
+      "title": "Quantum-vulnerable crypto: discovery by 2028, migration by 2035",
+      "severity": "high",
+      "message": "The NCSC asks organisations to finish discovering where they use quantum-vulnerable crypto by 2028, to tell their suppliers what they need, and to complete migration by 2035. UK customers will ask you for this list and a plan.",
+      "due": "2028 (discovery), 2035 (complete)",
+      "references": [
+        "ncsc-pqc-timelines"
+      ]
+    },
+    {
+      "id": "UK-PQC-002",
+      "title": "Quantum-vulnerable crypto protecting critical assets (by 2031)",
+      "severity": "high",
+      "message": "The NCSC expects the highest-priority migrations, protecting the most critical assets, to be complete by 2031. Key exchange for long-lived data and signatures on software updates are usually top of the list.",
+      "due": "2031",
+      "references": [
+        "ncsc-pqc-timelines"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "UK-CBOM-001",
+      "title": "Cryptographic inventory (CBOM) produced",
+      "severity": "medium",
+      "type": "crypto-inventory",
+      "message": "The NCSC's first phase, due by 2028, is discovery: finding where cryptography is used, including in suppliers' products.",
+      "references": [
+        "ncsc-pqc-timelines"
+      ]
+    }
+  ]
+}

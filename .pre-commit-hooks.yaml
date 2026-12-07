@@ -1,0 +1,8 @@
+- id: xbomly
+  name: Xbomly CBOM scan
+  description: Inventory the cryptography in the repository and fail on high or critical issues.
+  entry: xbomly-pre-commit
+  language: python
+  pass_filenames: false
+  always_run: true
+  stages: [pre-push, manual]

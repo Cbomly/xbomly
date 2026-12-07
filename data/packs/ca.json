@@ -1,0 +1,76 @@
+{
+  "id": "ca",
+  "name": "Canada: Government of Canada post-quantum migration (Cyber Centre and TBS) and OSFI",
+  "version": "2026.11",
+  "jurisdiction": "CA",
+  "review_status": "stable",
+  "summary": "For vendors selling to the Government of Canada or to federally regulated financial institutions.",
+  "extends": [
+    "baseline"
+  ],
+  "references": {
+    "cccs-itsm-40-001": {
+      "title": "Roadmap for the migration to post-quantum cryptography for the Government of Canada (ITSM.40.001)",
+      "issuer": "Canadian Centre for Cyber Security",
+      "date": "2025-06-23",
+      "url": "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001",
+      "status": "recommended roadmap: plans by April 2026, high-priority systems by end of 2031, the rest by end of 2035",
+      "deadline": "Plans by April 2026; high-priority systems by end of 2031; the rest by end of 2035",
+      "verified": "2026-11-30"
+    },
+    "tbs-spin-pqc": {
+      "title": "Migrating the Government of Canada to Post-Quantum Cryptography: Security Policy Implementation Notice (SPIN)",
+      "issuer": "Treasury Board of Canada Secretariat",
+      "date": "2025-10-09",
+      "url": "https://www.canada.ca/en/government/system/digital-government/policies-standards/spin/migrating-government-canada-post-quantum-cryptography.html",
+      "status": "expected of departments. Contracts with a digital component signed after 2026-04-01 include PQC, CMVP and crypto-agility clauses; crypto inventory recorded by 2028-04-01; transition starts 2028-04-01; high-priority systems by end of 2031; the rest by end of 2035.",
+      "deadline": "Contracts from 2026-04-01; inventory by 2028-04-01; high-priority by end of 2031; the rest by end of 2035",
+      "verified": "2026-11-30"
+    },
+    "osfi-quantum": {
+      "title": "Quantum readiness: phases and timelines (technology risk bulletin)",
+      "issuer": "Office of the Superintendent of Financial Institutions (OSFI)",
+      "date": "2026-03",
+      "url": "https://www.osfi-bsif.gc.ca/en/risks/technology-cyber-risk-management/technology-risk-bulletin/quantum-readiness-phases-timelines",
+      "status": "supervisory bulletin (best practice): keep a central inventory of cryptographic assets including third-party dependencies; quantum readiness across all systems by 2035",
+      "deadline": "Quantum-ready across all systems by 2035",
+      "verified": "2026-11-30"
+    }
+  },
+  "rules": [
+    {
+      "id": "CA-PQC-001",
+      "title": "Quantum-vulnerable crypto in a product sold to the Government of Canada",
+      "severity": "high",
+      "message": "Since 1 April 2026, Government of Canada contracts with a digital component should include clauses requiring post-quantum support (ITSP.40.111), CMVP-validated modules and crypto agility. Departments must finish high-priority systems by the end of 2031 and all systems by the end of 2035.",
+      "due": "End of 2031 (high priority), end of 2035 (all)",
+      "references": [
+        "tbs-spin-pqc",
+        "cccs-itsm-40-001"
+      ]
+    },
+    {
+      "id": "CA-PQC-002",
+      "title": "Quantum-vulnerable key exchange (harvest now, decrypt later)",
+      "severity": "high",
+      "message": "The Cyber Centre makes systems exposed to harvest-now-decrypt-later attacks high priority, with a deadline of the end of 2031.",
+      "due": "End of 2031",
+      "references": [
+        "cccs-itsm-40-001"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "CA-CBOM-001",
+      "title": "Cryptographic inventory (CBOM) produced",
+      "severity": "medium",
+      "type": "crypto-inventory",
+      "message": "By 1 April 2028 departments must record, for each system, the algorithms and protocols in use plus vendor and product version. OSFI expects banks and insurers to keep a similar inventory, including third-party dependencies. Both will ask vendors for it.",
+      "references": [
+        "tbs-spin-pqc",
+        "osfi-quantum"
+      ]
+    }
+  ]
+}
