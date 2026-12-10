@@ -80,13 +80,51 @@ pre-commit (runs before each push, or with `pre-commit run xbomly --hook-stage m
 ```yaml
 repos:
   - repo: https://github.com/Cbomly/xbomly
-    rev: v1.1.0
+    rev: v1.2.0
     hooks:
       - id: xbomly
         args: [--fail-on, high, -r, pci-dss]
 ```
 
 The hook scans into a temporary folder, so it writes nothing into your repository.
+
+## AI coding agents
+
+The `pq-migrate` skill lets Claude Code, Codex, Cursor, Copilot and other agents move a codebase to post-quantum
+cryptography. It first settles the scope and which peers and versions must keep working. Then it moves key exchange
+to hybrid X25519MLKEM768 and long-lived signatures to ML-DSA or SLH-DSA, behind a crypto module you can change from
+config. The agent changes the code. Xbomly checks the work: a scan before, a scan after, a diff of the two, and a live
+TLS check of the servers you name. Every run ends with a `PQC_MIGRATION.md` that states the result (done, partial or
+blocked), what changed and what is still classical.
+
+Claude Code:
+
+```
+/plugin marketplace add Cbomly/xbomly
+/plugin install xbomly@xbomly
+```
+
+Then ask: "Make this repo quantum-safe".
+
+Other agents: copy [`plugin/skills/pq-migrate`](plugin/skills/pq-migrate) into the agent's skills folder (for
+example `.agents/skills/` or `~/.codex/skills/`), and add the MCP server:
+
+```json
+{ "mcpServers": { "xbomly": { "command": "uvx", "args": ["--from", "xbomly>=1.2.0", "xbomly", "mcp"] } } }
+```
+
+The [`plugin/`](plugin) folder is also an [Agent Plugins 1.0](https://agent-plugins.org) package. Its MCP server
+gives agents five tools: `scan`, `findings`, `diff`, `tls_check` and `rules`. Everything runs on your computer and no
+code is uploaded. The skill and plugin files are MIT licensed ([plugin/LICENSE](plugin/LICENSE)).
+
+To check a change by hand:
+
+```bash
+xbomly scan . -o ~/xbomly-evidence/before     # keep evidence outside the folder you scan
+# ...change the code...
+xbomly scan . -o ~/xbomly-evidence/after
+xbomly diff ~/xbomly-evidence/before ~/xbomly-evidence/after --fail-on-new quantum-vulnerable
+```
 
 ## What is here
 
@@ -96,6 +134,7 @@ The hook scans into a temporary folder, so it writes nothing into your repositor
 | [`samples/`](samples) | Real output: a [CBOM](samples/northwind-pay/cbom.cdx.json), the [PCI DSS 12.3.3 inventory](samples/northwind-pay/pci-12.3.3-inventory.csv), the [report as a PDF](samples/northwind-pay/report.pdf), an [AI BOM](samples/ai-app/aibom.cdx.json) and a [hardware BOM](samples/hw-app/hbom.cdx.json) |
 | [Issues](../../issues/new/choose) | False positives, missed detections and requests for a new regulation |
 | [`SECURITY.md`](SECURITY.md) | How to report a vulnerability |
+| [`plugin/`](plugin) | The `pq-migrate` agent skill, its playbooks and the plugin manifests for Claude Code and Agent Plugins 1.0 (MIT) |
 | `.pre-commit-hooks.yaml`, `pre_commit_hook/` | The pre-commit hook: a small wrapper that installs `xbomly` from PyPI and runs it |
 
 <!-- slot: open-source survey results ("How quantum-ready is open source") go here once published -->
@@ -123,7 +162,7 @@ Every entry was checked against the official text on the `verified` date. The da
 and changes with each release. Found an error, or a regulation we should track?
 [Open an issue](../../issues/new/choose) with a link to the official source.
 
-The data and samples in this repository are licensed under [CC BY 4.0](LICENSE). This is a summary of public
+The data and samples in this repository are licensed under [CC BY 4.0](LICENSE). The `plugin/` folder is MIT. This is a summary of public
 documents, not legal advice.
 
 ## Releases

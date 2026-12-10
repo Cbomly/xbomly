@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "xbomly",
+  "version": "1.2.0",
+  "description": "Migrate code to post-quantum cryptography and prove it: the coding agent changes the code, Xbomly checks the work with before/after scans, a CBOM diff and live TLS checks.",
+  "author": {
+    "name": "Xbomly",
+    "url": "https://xbomly.com"
+  }
+}

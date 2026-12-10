@@ -1,0 +1,15 @@
+{
+  "name": "xbomly",
+  "description": "Xbomly: post-quantum migration skill and crypto checks for coding agents",
+  "owner": {
+    "name": "Xbomly",
+    "url": "https://xbomly.com"
+  },
+  "plugins": [
+    {
+      "name": "xbomly",
+      "source": "./plugin",
+      "description": "Migrate code to post-quantum cryptography (hybrid ML-KEM, ML-DSA, SLH-DSA) and prove it with before/after scans and live TLS checks"
+    }
+  ]
+}
