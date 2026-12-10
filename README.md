@@ -106,6 +106,16 @@ Claude Code:
 
 Then ask: "Make this repo quantum-safe".
 
+Claude desktop app: open Customize > Plugins, choose Add > Add marketplace > Add from a repository, enter
+`Cbomly/xbomly`, then install Xbomly.
+
+Codex:
+
+```
+codex plugin marketplace add Cbomly/xbomly
+codex plugin add xbomly@xbomly
+```
+
 Other agents: copy [`plugin/skills/pq-migrate`](plugin/skills/pq-migrate) into the agent's skills folder (for
 example `.agents/skills/` or `~/.codex/skills/`), and add the MCP server:
 
