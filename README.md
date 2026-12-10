@@ -145,6 +145,7 @@ xbomly diff ~/xbomly-evidence/before ~/xbomly-evidence/after --fail-on-new quant
 | [Issues](../../issues/new/choose) | False positives, missed detections and requests for a new regulation |
 | [`SECURITY.md`](SECURITY.md) | How to report a vulnerability |
 | [`plugin/`](plugin) | The `pq-migrate` agent skill, its playbooks and the plugin manifests for Claude Code and Agent Plugins 1.0 (MIT) |
+| [`directory-plugin/`](directory-plugin) | The same skill without the MCP server, as listed in Claude's plugin directory (built from `plugin/`) |
 | `.pre-commit-hooks.yaml`, `pre_commit_hook/` | The pre-commit hook: a small wrapper that installs `xbomly` from PyPI and runs it |
 
 <!-- slot: open-source survey results ("How quantum-ready is open source") go here once published -->

@@ -1,0 +1,14 @@
+{
+  "name": "xbomly",
+  "displayName": "Xbomly post-quantum migration",
+  "version": "1.2.0",
+  "description": "Migrate code to post-quantum cryptography and prove it: the coding agent changes the code, Xbomly checks the work with before/after scans, a CBOM diff and live TLS checks.",
+  "author": {
+    "name": "Xbomly",
+    "url": "https://xbomly.com"
+  },
+  "homepage": "https://github.com/Cbomly/xbomly#ai-coding-agents",
+  "repository": "https://github.com/Cbomly/xbomly",
+  "license": "MIT",
+  "keywords": ["post-quantum", "pqc", "ml-kem", "ml-dsa", "cbom", "tls", "cryptography", "security"]
+}
