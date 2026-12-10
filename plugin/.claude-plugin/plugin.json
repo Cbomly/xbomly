@@ -7,8 +7,21 @@
     "name": "Xbomly",
     "url": "https://xbomly.com"
   },
-  "homepage": "https://github.com/Cbomly/xbomly#ai-coding-agents",
+  "homepage": "https://xbomly.com/agent/",
   "repository": "https://github.com/Cbomly/xbomly",
   "license": "MIT",
-  "keywords": ["post-quantum", "pqc", "ml-kem", "ml-dsa", "cbom", "tls", "cryptography", "security"]
+  "keywords": [
+    "post-quantum",
+    "pqc",
+    "ml-kem",
+    "ml-dsa",
+    "cbom",
+    "tls",
+    "cryptography",
+    "security"
+  ],
+  "documentationUrl": "https://xbomly.com/agent/",
+  "supportUrl": "https://github.com/Cbomly/xbomly/issues",
+  "privacyPolicyUrl": "https://xbomly.com/privacy/",
+  "termsOfServiceUrl": "https://xbomly.com/terms/"
 }
