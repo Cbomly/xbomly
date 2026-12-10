@@ -66,4 +66,4 @@ Outbound HTTPS clients (API calls to partners, webhooks) protect data too. They 
 
 1. Run the project's tests.
 2. Scan and diff as in step 5 of the skill. The config should show **Hybrid X25519MLKEM768** under Added, and no new classical group.
-3. After deploy: `xbomly tls host.example.com` (or the `tls_check` tool) must show X25519MLKEM768 negotiated. You can cross-check with `openssl s_client -connect host:443 -groups X25519MLKEM768` (OpenSSL 3.5+), which fails if the server doesn't offer it.
+3. After deploy: `xbomly tls host.example.com` must show X25519MLKEM768 negotiated. You can cross-check with `openssl s_client -connect host:443 -groups X25519MLKEM768` (OpenSSL 3.5+), which fails if the server doesn't offer it.

@@ -15,8 +15,6 @@ line on your computer: `xbomly` if it is installed, otherwise `uvx xbomly` or `p
 `xbomly scan` (reads a folder and writes a CBOM, findings and a report to a folder you choose), `xbomly diff`
 (compares two scans) and `xbomly tls` (connects to TLS servers you name).
 
-For the same skill plus the Xbomly MCP server, add the marketplace instead: `/plugin marketplace add Cbomly/xbomly`.
-
 ## What it sends
 
 Nothing. Scans run on your computer and no code, paths or findings are uploaded. The command-line tool sends no usage

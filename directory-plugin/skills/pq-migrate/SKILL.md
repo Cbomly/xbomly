@@ -34,13 +34,13 @@ Don't commit, push, deploy or rotate keys. Leave that to the user.
 
 ## 0. Get Xbomly and set up the evidence folder
 
-Use the `xbomly` MCP tools (`scan`, `findings`, `diff`, `tls_check`, `rules`) if they are available. Otherwise use the command line:
+Use the `xbomly` command line:
 
 ```bash
 xbomly --version || uvx xbomly --version || pipx run xbomly --version
 ```
 
-If none works, ask the user to run `pipx install xbomly` (or `pip install xbomly`). You need version 1.2.0 or later for `diff` and `mcp`. If you can't get it, the result is **Blocked**.
+If none works, ask the user to run `pipx install xbomly` (or `pip install xbomly`). You need version 1.2.0 or later for `diff`. If you can't get it, the result is **Blocked**.
 
 Keep the evidence **outside the folder you scan**, so a scan never reads an earlier scan's output, and the evidence never ends up in the user's commits:
 
@@ -99,7 +99,7 @@ When the scope covers several folders, scan their common parent and exclude the 
 
 Run the project's tests now too. If they already fail, say so in the report, and don't count those failures against your changes.
 
-Read the findings. With the MCP server, call `findings` with `out` set to the evidence folder and `status: "at-risk"`: each row has a file, line, algorithm (`name`), use and `status` (`broken`, `quantum-vulnerable` or `other`). On the command line, read `$EVIDENCE/before/findings.json`. A finding is **broken** when `classical` is `"broken"`, **quantum-vulnerable** when `quantum` is `"vulnerable"`, and otherwise fine. `summary.md` is the readable version.
+Read the findings in `$EVIDENCE/before/findings.json`: each finding has a file, line, algorithm (`name`) and use. A finding is **broken** when `classical` is `"broken"`, **quantum-vulnerable** when `quantum` is `"vulnerable"`, and otherwise fine. `summary.md` is the readable version.
 
 Some findings carry `extra.context`. They aren't counted as uses, but check them:
 
@@ -163,7 +163,7 @@ Lines in test files that set or assert the new hybrid group also appear under Ad
 Then:
 
 - Run the full test suite.
-- For hosts the user allowed in step 1, check them after deploy with `xbomly tls host.example.com` or the `tls_check` tool. Check that X25519MLKEM768 is negotiated, the TLS versions, and the certificate chain.
+- For hosts the user allowed in step 1, check them after deploy with `xbomly tls host.example.com`. Check that X25519MLKEM768 is negotiated, the TLS versions, and the certificate chain.
 - Certificates: report any that chain to a P-256 CA, and any that expire within the 100-day validity rules. If the code only loads a certificate from a path outside the repo, say it wasn't checked, and put `xbomly tls <host that serves it>` under Next steps. See https://xbomly.com/guides/chrome-p256-ca/ and https://xbomly.com/guides/100-day-certificates/.
 - Don't claim something is quantum-safe while Xbomly still lists it as quantum-vulnerable.
 
