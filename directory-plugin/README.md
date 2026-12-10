@@ -9,9 +9,9 @@ whether the migration is done, partial or blocked, what changed and what is stil
 
 ## What it runs
 
-This version of the plugin is the `pq-migrate` skill on its own. The skill has the agent run the `xbomly` command
-line on your computer: `xbomly` if it is installed, otherwise `uvx xbomly` or `pipx run xbomly`, which download the
-`xbomly` package from PyPI. If none of those works, the agent asks you to install it. The commands it uses are
+This version of the plugin is the `pq-migrate` skill on its own. It installs and downloads nothing. The skill has
+the agent run the `xbomly` command line, which you install yourself from https://xbomly.com/download/; if it is
+missing, the agent stops and asks you to install it. The commands it uses are
 `xbomly scan` (reads a folder and writes a CBOM, findings and a report to a folder you choose), `xbomly diff`
 (compares two scans) and `xbomly tls` (connects to TLS servers you name).
 
@@ -23,8 +23,7 @@ evidence outside your repository, in `~/.xbomly/evidence/` unless you set `XBOML
 
 ## Requirements
 
-[uv](https://docs.astral.sh/uv/) on your PATH. Xbomly runs on macOS, Windows and Linux with Python 3.11 or newer,
-which `uv` provides.
+Xbomly 1.2.0 or newer, installed from https://xbomly.com/download/ (macOS, Windows and Linux).
 
 ## Licence
 

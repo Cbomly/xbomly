@@ -37,10 +37,10 @@ Don't commit, push, deploy or rotate keys. Leave that to the user.
 Use the `xbomly` command line:
 
 ```bash
-xbomly --version || uvx xbomly --version || pipx run xbomly --version
+xbomly --version
 ```
 
-If none works, ask the user to run `pipx install xbomly` (or `pip install xbomly`). You need version 1.2.0 or later for `diff`. If you can't get it, the result is **Blocked**.
+If it isn't installed, stop and ask the user to install Xbomly themselves (https://xbomly.com/download/). Don't install or download it yourself. You need version 1.2.0 or later for `diff`. If you can't get it, the result is **Blocked**.
 
 Keep the evidence **outside the folder you scan**, so a scan never reads an earlier scan's output, and the evidence never ends up in the user's commits:
 
