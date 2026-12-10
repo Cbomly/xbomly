@@ -37,6 +37,80 @@
       "url": "https://www.cyber.gc.ca/en/news-events/g7-cybersecurity-working-group-statement-preparing-post-quantum-cryptography-migration",
       "status": "joint statement: \"The cryptographic inventory could be based on standard, machine-readable formats such as the Cryptographic Bill of Materials (CBOM).\"",
       "verified": "2026-11-30"
+    },
+    "nist-sp-800-52r2": {
+      "title": "NIST SP 800-52 Rev. 2: Guidelines for the Selection, Configuration, and Use of TLS Implementations",
+      "issuer": "NIST",
+      "date": "2019-08",
+      "url": "https://csrc.nist.gov/pubs/sp/800/52/r2/final",
+      "status": "guidance: TLS 1.2 minimum, TLS 1.3 supported, forward-secret AEAD suites preferred"
+    },
+    "nist-sp-800-38d": {
+      "title": "NIST SP 800-38D: Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC",
+      "issuer": "NIST",
+      "date": "2007-11",
+      "url": "https://csrc.nist.gov/pubs/sp/800/38/d/final",
+      "status": "standard: an IV must not repeat under the same key"
+    },
+    "nist-sp-800-132": {
+      "title": "NIST SP 800-132: Recommendation for Password-Based Key Derivation",
+      "issuer": "NIST",
+      "date": "2010-12",
+      "url": "https://csrc.nist.gov/pubs/sp/800/132/final",
+      "status": "standard: a random salt of at least 128 bits for each password"
+    },
+    "nist-sp-800-90a": {
+      "title": "NIST SP 800-90A Rev. 1: Recommendation for Random Number Generation Using Deterministic Random Bit Generators",
+      "issuer": "NIST",
+      "date": "2015-06",
+      "url": "https://csrc.nist.gov/pubs/sp/800/90/a/r1/final",
+      "status": "standard: approved random bit generators for keys and other secrets"
+    },
+    "roca-cve-2017-15361": {
+      "title": "CVE-2017-15361: ROCA, RSA key generation in Infineon RSA library",
+      "issuer": "MITRE CVE / CRoCS, Masaryk University",
+      "date": "2017-10-16",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2017-15361",
+      "status": "vulnerability: affected keys can be factored from the public key"
+    },
+    "osv": {
+      "title": "OSV: open source vulnerability database",
+      "issuer": "Google Open Source Security Team (OSV.dev)",
+      "date": "2026-12-09",
+      "url": "https://osv.dev/",
+      "status": "public vulnerability database; Xbomly ships an offline copy for crypto libraries, refreshed each release"
+    },
+    "aws-kms-decapsulate": {
+      "title": "AWS KMS API Reference: Decapsulate",
+      "issuer": "Amazon Web Services",
+      "date": "2026-12",
+      "url": "https://docs.aws.amazon.com/kms/latest/APIReference/API_Decapsulate.html",
+      "status": "vendor documentation: \"confirm the two parties derived the same shared secret before using it\"",
+      "verified": "2026-12-09"
+    },
+    "aws-kms-pqtls": {
+      "title": "AWS KMS Developer Guide: Using hybrid post-quantum TLS with AWS KMS",
+      "issuer": "Amazon Web Services",
+      "date": "2026-12",
+      "url": "https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html",
+      "status": "vendor documentation: hybrid post-quantum TLS on all KMS endpoints, FIPS endpoints included",
+      "verified": "2026-12-09"
+    },
+    "aws-kms-mlkem": {
+      "title": "AWS Security Blog: Using ML-KEM keys in AWS KMS to replace RSA encryption",
+      "issuer": "Amazon Web Services",
+      "date": "2026-12-07",
+      "url": "https://aws.amazon.com/blogs/security/using-ml-kem-keys-in-aws-kms-to-replace-rsa-encryption/",
+      "status": "vendor guidance: no automatic rotation for ML-KEM keys; re-encryption does not protect ciphertexts already recorded",
+      "verified": "2026-12-09"
+    },
+    "ms-saf-pqc": {
+      "title": "Microsoft Security Adoption Framework: Plan cryptographic agility and post-quantum readiness",
+      "issuer": "Microsoft",
+      "date": "2026-12-09",
+      "url": "https://learn.microsoft.com/en-us/security/saf/foundations/post-quantum-cryptography-readiness",
+      "status": "guidance: prefer hybrid classical + post-quantum cryptography; inventory first",
+      "verified": "2026-12-09"
     }
   },
   "rules": [
@@ -98,6 +172,35 @@
       "references": []
     },
     {
+      "id": "BASE-KMS-001",
+      "title": "AWS KMS ML-KEM: shared secret used without a key confirmation check",
+      "severity": "high",
+      "message": "KMS Decapsulate never says when the ciphertext is corrupted or was made for a different key. It returns a random-looking 32-byte value with a success response (implicit rejection, by design in ML-KEM). Nothing after this call checks that both sides got the same secret, so a wrong key turns into silently corrupted data.",
+      "references": [
+        "aws-kms-decapsulate",
+        "nist-fips-203"
+      ]
+    },
+    {
+      "id": "BASE-KMS-002",
+      "title": "AWS KMS ML-KEM: the call to KMS itself may not use post-quantum TLS",
+      "severity": "medium",
+      "message": "Decapsulate returns the raw shared secret inside the HTTPS response. If the connection to KMS uses classical key exchange, a recorded session can be decrypted later by a quantum computer, which undoes the point of ML-KEM. This client is capped at TLS 1.2 or uses an SDK HTTP client that does not offer hybrid post-quantum TLS.",
+      "references": [
+        "aws-kms-pqtls"
+      ]
+    },
+    {
+      "id": "BASE-KMS-003",
+      "title": "AWS KMS ML-KEM keys do not rotate automatically",
+      "severity": "info",
+      "message": "AWS KMS has no automatic rotation for ML-KEM keys, as with its other asymmetric keys. Imported key material and custom key stores are not supported for them either. Moving data to an ML-KEM key protects it from now on, but does not protect RSA or ECDH ciphertexts an attacker already recorded. ML-KEM alone is also not hybrid: Microsoft's guidance prefers combining a classical and a post-quantum algorithm so one break does not expose the data.",
+      "references": [
+        "aws-kms-mlkem",
+        "ms-saf-pqc"
+      ]
+    },
+    {
       "id": "BASE-P-001",
       "title": "Post-quantum cryptography already in use",
       "severity": "info",
@@ -105,6 +208,43 @@
       "references": [
         "nist-fips-203",
         "nist-fips-204"
+      ]
+    },
+    {
+      "id": "BASE-M-001",
+      "title": "Fixed IV, nonce or salt",
+      "severity": "high",
+      "message": "A literal or zero-filled IV, nonce or salt is passed where a fresh random value belongs. With a reused nonce, AES-GCM and ChaCha20-Poly1305 leak the key stream and the authentication key; with a constant salt, one precomputed table cracks every password hash.",
+      "references": [
+        "nist-sp-800-38d",
+        "nist-sp-800-132"
+      ]
+    },
+    {
+      "id": "BASE-M-002",
+      "title": "Encryption key written into the code",
+      "severity": "critical",
+      "message": "A symmetric key is passed as a literal. Anyone with a copy of the code or the binary has it, and it cannot be rotated without a release.",
+      "references": [
+        "g7-cwg-pqc"
+      ]
+    },
+    {
+      "id": "BASE-M-003",
+      "title": "Non-cryptographic randomness used for secrets",
+      "severity": "high",
+      "message": "A general-purpose random number generator (Math.random, random, java.util.Random, rand) or a fixed seed makes a token, key, salt, nonce or password. Its outputs can be predicted from a few earlier ones. A correct algorithm with a predictable random input is still insecure.",
+      "references": [
+        "nist-sp-800-90a"
+      ]
+    },
+    {
+      "id": "BASE-K-004",
+      "title": "RSA key that can be factored despite its size",
+      "severity": "critical",
+      "message": "An RSA key fails a key quality test: the ROCA fingerprint (CVE-2017-15361, keys made by some Infineon chips), primes too close together (Fermat), a small prime factor, or a prime shared with another key in this scan (a broken random number generator when the keys were made). Such a key can be factored, whatever its length.",
+      "references": [
+        "roca-cve-2017-15361"
       ]
     }
   ],
@@ -116,6 +256,26 @@
       "type": "crypto-inventory",
       "references": [
         "g7-cwg-pqc"
+      ]
+    },
+    {
+      "id": "BASE-V-001",
+      "title": "Known vulnerabilities in crypto libraries",
+      "severity": "high",
+      "type": "known-vulnerabilities",
+      "message": "Crypto library versions found in this project were matched against public vulnerability records (OSV.dev and OpenSSL's own advisories), offline.",
+      "references": [
+        "osv"
+      ]
+    },
+    {
+      "id": "BASE-H-001",
+      "title": "Server handshake: the combination of versions, suites and key exchange",
+      "severity": "high",
+      "type": "tls-handshake",
+      "message": "Each probed server is graded on what it accepts as a whole: old TLS versions, suites without forward secrecy or with broken ciphers, whether it lets clients pick weak suites first, downgrade protection, Diffie-Hellman size, and for SSH weak key exchange, ciphers, MACs and Terrapin. A+ also needs a post-quantum hybrid key exchange.",
+      "references": [
+        "nist-sp-800-52r2"
       ]
     }
   ]

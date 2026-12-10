@@ -2,16 +2,16 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:f26c77a8-2546-4232-8aa5-e16d58f2c4f3",
+  "serialNumber": "urn:uuid:add7bb9d-0fc4-463a-bf3f-a7b0a3c14b9c",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-07T13:25:16Z",
+    "timestamp": "2026-12-10T00:08:15Z",
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "xbomly",
-          "version": "0.16.8",
+          "version": "1.1.0",
           "externalReferences": [
             {
               "type": "website",
@@ -22,8 +22,8 @@
       ]
     },
     "component": {
-      "type": "device",
-      "bom-ref": "root",
+      "bom-ref": "af63bd4c8601b7f1",
+      "type": "file",
       "name": "hw-app"
     },
     "properties": [
@@ -410,7 +410,7 @@
   ],
   "dependencies": [
     {
-      "ref": "root",
+      "ref": "af63bd4c8601b7f1",
       "dependsOn": [
         "hw/device/13a542a90ea2",
         "hw/device/823a7c0caa72",

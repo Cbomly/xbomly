@@ -2,16 +2,16 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:fc3cfa28-6c0e-458d-ad13-a87a710f3f4d",
+  "serialNumber": "urn:uuid:5c9c352e-6b4c-4cc2-919a-c09056f18bc6",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-07T13:25:02Z",
+    "timestamp": "2026-12-10T00:08:13Z",
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "xbomly",
-          "version": "0.16.8",
+          "version": "1.1.0",
           "externalReferences": [
             {
               "type": "website",
@@ -27,7 +27,7 @@
       ]
     },
     "component": {
-      "bom-ref": "5d2d4cde7f1678a8",
+      "bom-ref": "af63bd4c8601b7f1",
       "type": "file",
       "name": "northwind-pay"
     }
@@ -72,6 +72,10 @@
         {
           "name": "xbomly:crypto-vendor",
           "value": "Python Cryptographic Authority"
+        },
+        {
+          "name": "xbomly:imported-by-code",
+          "value": "true"
         }
       ],
       "supplier": {
@@ -153,6 +157,10 @@
         {
           "name": "xbomly:crypto-library",
           "value": "pyjwt (Python crypto package)"
+        },
+        {
+          "name": "xbomly:imported-by-code",
+          "value": "false"
         }
       ]
     },
@@ -293,7 +301,7 @@
           {
             "location": "certs/ec-sha1.crt",
             "line": 1,
-            "additionalContext": "certificate signature hash: legacy.example"
+            "additionalContext": "[not a use: root] certificate signature hash: legacy.example"
           },
           {
             "location": "svc/server.go",
@@ -303,7 +311,7 @@
           {
             "location": "web/auth.ts",
             "line": 4,
-            "additionalContext": "export const digest = (s: string) => createHash(\"sha1\").update(s).digest(\"hex\");"
+            "additionalContext": "[not a use: listed] export const digest = (s: string) => createHash(\"sha1\").update(s).digest(\"hex\");"
           }
         ]
       },
@@ -597,7 +605,7 @@
           {
             "location": "native/legacy.c",
             "line": 7,
-            "additionalContext": "const EVP_MD *m = EVP_md5();"
+            "additionalContext": "[not a use: listed] const EVP_MD *m = EVP_md5();"
           },
           {
             "location": "src/crypto_utils.py",
@@ -1409,7 +1417,7 @@
       "properties": [
         {
           "name": "xbomly:status",
-          "value": "broken"
+          "value": "quantum-vulnerable"
         },
         {
           "name": "xbomly:public-key",
@@ -1556,7 +1564,7 @@
   ],
   "dependencies": [
     {
-      "ref": "5d2d4cde7f1678a8",
+      "ref": "af63bd4c8601b7f1",
       "dependsOn": [
         "crypto/algorithm/b12a1a4607da",
         "crypto/algorithm/df482206b65d",
@@ -1591,6 +1599,828 @@
         "crypto/certificate/2241a1738e34",
         "crypto/certificate/8c974ac0a637",
         "crypto/service/300938a3efda"
+      ]
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "vulnerability/bdb929f10c8a",
+      "id": "CVE-2026-26007",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/CVE-2026-26007"
+      },
+      "ratings": [
+        {
+          "severity": "high",
+          "method": "other"
+        }
+      ],
+      "description": "cryptography Vulnerable to a Subgroup Attack Due to Missing Subgroup Validation for SECT Curves",
+      "affects": [
+        {
+          "ref": "pkg:pypi/cryptography@42.0.5?package-id=bfc4ff9925502689",
+          "versions": [
+            {
+              "version": "42.0.5",
+              "status": "affected"
+            },
+            {
+              "version": "46.0.5",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "id": "GHSA-r6ph-v2qm-q3c2",
+          "source": {
+            "name": "OSV",
+            "url": "https://osv.dev/vulnerability/GHSA-r6ph-v2qm-q3c2"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "vulnerability/7835f21387ff",
+      "id": "CVE-2026-69249",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/CVE-2026-69249"
+      },
+      "ratings": [
+        {
+          "severity": "high",
+          "method": "other"
+        }
+      ],
+      "description": "python-cryptography: Duplicate self-signed intermediates can cause exponential path-building",
+      "affects": [
+        {
+          "ref": "pkg:pypi/cryptography@42.0.5?package-id=bfc4ff9925502689",
+          "versions": [
+            {
+              "version": "42.0.5",
+              "status": "affected"
+            },
+            {
+              "version": "49.0.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "id": "GHSA-jwv3-5hgf-82ww",
+          "source": {
+            "name": "OSV",
+            "url": "https://osv.dev/vulnerability/GHSA-jwv3-5hgf-82ww"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "vulnerability/88116187d370",
+      "id": "GHSA-537c-gmf6-5ccf",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-537c-gmf6-5ccf"
+      },
+      "ratings": [
+        {
+          "severity": "high",
+          "method": "other"
+        }
+      ],
+      "description": "Vulnerable OpenSSL included in cryptography wheels",
+      "affects": [
+        {
+          "ref": "pkg:pypi/cryptography@42.0.5?package-id=bfc4ff9925502689",
+          "versions": [
+            {
+              "version": "42.0.5",
+              "status": "affected"
+            },
+            {
+              "version": "48.0.1",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bom-ref": "vulnerability/03235ede9ca6",
+      "id": "CVE-2026-69248",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/CVE-2026-69248"
+      },
+      "ratings": [
+        {
+          "severity": "medium",
+          "method": "other"
+        }
+      ],
+      "description": "python-cryptography verifier accepts wildcard DNS names allowing escape from permittedSubtrees",
+      "affects": [
+        {
+          "ref": "pkg:pypi/cryptography@42.0.5?package-id=bfc4ff9925502689",
+          "versions": [
+            {
+              "version": "42.0.5",
+              "status": "affected"
+            },
+            {
+              "version": "49.0.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "id": "PYSEC-2026-3554",
+          "source": {
+            "name": "OSV",
+            "url": "https://osv.dev/vulnerability/PYSEC-2026-3554"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "vulnerability/3767e5b6b41b",
+      "id": "GHSA-h4gh-qq45-vh27",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-h4gh-qq45-vh27"
+      },
+      "ratings": [
+        {
+          "severity": "medium",
+          "method": "other"
+        }
+      ],
+      "description": "pyca/cryptography has a vulnerable OpenSSL included in cryptography wheels",
+      "affects": [
+        {
+          "ref": "pkg:pypi/cryptography@42.0.5?package-id=bfc4ff9925502689",
+          "versions": [
+            {
+              "version": "42.0.5",
+              "status": "affected"
+            },
+            {
+              "version": "43.0.1",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bom-ref": "vulnerability/6de10826542d",
+      "id": "CVE-2024-12797",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/CVE-2024-12797"
+      },
+      "ratings": [
+        {
+          "severity": "low",
+          "method": "other"
+        }
+      ],
+      "description": "Vulnerable OpenSSL included in cryptography wheels",
+      "affects": [
+        {
+          "ref": "pkg:pypi/cryptography@42.0.5?package-id=bfc4ff9925502689",
+          "versions": [
+            {
+              "version": "42.0.5",
+              "status": "affected"
+            },
+            {
+              "version": "44.0.1",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "id": "GHSA-79v4-65xg-pq4g",
+          "source": {
+            "name": "OSV",
+            "url": "https://osv.dev/vulnerability/GHSA-79v4-65xg-pq4g"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "vulnerability/249f09774053",
+      "id": "CVE-2026-34073",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/CVE-2026-34073"
+      },
+      "ratings": [
+        {
+          "severity": "low",
+          "method": "other"
+        }
+      ],
+      "description": "cryptography has incomplete DNS name constraint enforcement on peer names",
+      "affects": [
+        {
+          "ref": "pkg:pypi/cryptography@42.0.5?package-id=bfc4ff9925502689",
+          "versions": [
+            {
+              "version": "42.0.5",
+              "status": "affected"
+            },
+            {
+              "version": "46.0.6",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "id": "GHSA-m959-cc7f-wv43",
+          "source": {
+            "name": "OSV",
+            "url": "https://osv.dev/vulnerability/GHSA-m959-cc7f-wv43"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "vulnerability/8fba0271de2f",
+      "id": "CVE-2026-102268",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/CVE-2026-102268"
+      },
+      "ratings": [
+        {
+          "severity": "critical",
+          "method": "other"
+        }
+      ],
+      "description": "PyJWT: Asymmetric-PEM detection bypass: whitespace/line-ending-mutated public keys skip the HS/asymmetric confusion guard",
+      "affects": [
+        {
+          "ref": "pkg:pypi/pyjwt@2.8.0?package-id=72252d824d4d84b1",
+          "versions": [
+            {
+              "version": "2.8.0",
+              "status": "affected"
+            },
+            {
+              "version": "2.14.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "id": "GHSA-ffc3-869f-jxw9",
+          "source": {
+            "name": "OSV",
+            "url": "https://osv.dev/vulnerability/GHSA-ffc3-869f-jxw9"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "vulnerability/73dfc80a6db5",
+      "id": "CVE-2025-45768",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/CVE-2025-45768"
+      },
+      "ratings": [
+        {
+          "severity": "high",
+          "method": "other"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/pyjwt@2.8.0?package-id=72252d824d4d84b1"
+        }
+      ],
+      "references": [
+        {
+          "id": "PYSEC-2025-183",
+          "source": {
+            "name": "OSV",
+            "url": "https://osv.dev/vulnerability/PYSEC-2025-183"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "vulnerability/74c2cfb1a416",
+      "id": "CVE-2026-102267",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/CVE-2026-102267"
+      },
+      "ratings": [
+        {
+          "severity": "high",
+          "method": "other"
+        }
+      ],
+      "description": "PyJWT: PyJWKClient follows redirects when fetching JWKS",
+      "affects": [
+        {
+          "ref": "pkg:pypi/pyjwt@2.8.0?package-id=72252d824d4d84b1",
+          "versions": [
+            {
+              "version": "2.8.0",
+              "status": "affected"
+            },
+            {
+              "version": "2.14.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "id": "GHSA-9v7f-9g4p-ffgj",
+          "source": {
+            "name": "OSV",
+            "url": "https://osv.dev/vulnerability/GHSA-9v7f-9g4p-ffgj"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "vulnerability/927a9e1f4562",
+      "id": "CVE-2026-102271",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/CVE-2026-102271"
+      },
+      "ratings": [
+        {
+          "severity": "high",
+          "method": "other"
+        }
+      ],
+      "description": "PyJWT: Public keys in DER form are accepted as HMAC secrets, bypassing the CVE-2022-29217 guard",
+      "affects": [
+        {
+          "ref": "pkg:pypi/pyjwt@2.8.0?package-id=72252d824d4d84b1",
+          "versions": [
+            {
+              "version": "2.8.0",
+              "status": "affected"
+            },
+            {
+              "version": "2.14.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "id": "GHSA-p4g4-x82p-q773",
+          "source": {
+            "name": "OSV",
+            "url": "https://osv.dev/vulnerability/GHSA-p4g4-x82p-q773"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "vulnerability/ec816789a8f0",
+      "id": "CVE-2026-32597",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/CVE-2026-32597"
+      },
+      "ratings": [
+        {
+          "severity": "high",
+          "method": "other"
+        }
+      ],
+      "description": "PyJWT accepts unknown `crit` header extensions",
+      "affects": [
+        {
+          "ref": "pkg:pypi/pyjwt@2.8.0?package-id=72252d824d4d84b1",
+          "versions": [
+            {
+              "version": "2.8.0",
+              "status": "affected"
+            },
+            {
+              "version": "2.12.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "id": "GHSA-752w-5fwx-jx9f",
+          "source": {
+            "name": "OSV",
+            "url": "https://osv.dev/vulnerability/GHSA-752w-5fwx-jx9f"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "vulnerability/025889937654",
+      "id": "CVE-2026-48526",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/CVE-2026-48526"
+      },
+      "ratings": [
+        {
+          "severity": "high",
+          "method": "other"
+        }
+      ],
+      "description": "PyJWT: Public-key JWK accepted as HMAC secret enables forged HS256 tokens when mixed families are allowed",
+      "affects": [
+        {
+          "ref": "pkg:pypi/pyjwt@2.8.0?package-id=72252d824d4d84b1",
+          "versions": [
+            {
+              "version": "2.8.0",
+              "status": "affected"
+            },
+            {
+              "version": "2.13.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "id": "GHSA-xgmm-8j9v-c9wx",
+          "source": {
+            "name": "OSV",
+            "url": "https://osv.dev/vulnerability/GHSA-xgmm-8j9v-c9wx"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "vulnerability/e566fae3c62e",
+      "id": "GHSA-pxh4-856f-4h89",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-pxh4-856f-4h89"
+      },
+      "ratings": [
+        {
+          "severity": "high",
+          "method": "other"
+        }
+      ],
+      "description": "PyJWT: HS256/384/512 verify accepts empty HMAC key via oct JWK (PyJWK/PyJWKClient) enabling token forgery",
+      "affects": [
+        {
+          "ref": "pkg:pypi/pyjwt@2.8.0?package-id=72252d824d4d84b1",
+          "versions": [
+            {
+              "version": "2.8.0",
+              "status": "affected"
+            },
+            {
+              "version": "2.14.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bom-ref": "vulnerability/098f75e3969b",
+      "id": "CVE-2026-101917",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/CVE-2026-101917"
+      },
+      "ratings": [
+        {
+          "severity": "medium",
+          "method": "other"
+        }
+      ],
+      "description": "PyJWT: PyJWKClient still amplifies unauthenticated JWKS fetches on unknown kid values (incomplete fix of CVE-2026-48524)",
+      "affects": [
+        {
+          "ref": "pkg:pypi/pyjwt@2.8.0?package-id=72252d824d4d84b1",
+          "versions": [
+            {
+              "version": "2.8.0",
+              "status": "affected"
+            },
+            {
+              "version": "2.14.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "id": "GHSA-2gx3-rcp4-g85q",
+          "source": {
+            "name": "OSV",
+            "url": "https://osv.dev/vulnerability/GHSA-2gx3-rcp4-g85q"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "vulnerability/f23325a41e16",
+      "id": "CVE-2026-101918",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/CVE-2026-101918"
+      },
+      "ratings": [
+        {
+          "severity": "medium",
+          "method": "other"
+        }
+      ],
+      "description": "PyJWT: Unauthenticated RecursionError DoS in pre-verification payload parse (PyJWKClient.get_signing_key_from_jwt / verify_signature=False)",
+      "affects": [
+        {
+          "ref": "pkg:pypi/pyjwt@2.8.0?package-id=72252d824d4d84b1",
+          "versions": [
+            {
+              "version": "2.8.0",
+              "status": "affected"
+            },
+            {
+              "version": "2.15.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "id": "GHSA-42vr-xj54-vc7v",
+          "source": {
+            "name": "OSV",
+            "url": "https://osv.dev/vulnerability/GHSA-42vr-xj54-vc7v"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "vulnerability/e41f5f3f2466",
+      "id": "CVE-2026-102269",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/CVE-2026-102269"
+      },
+      "ratings": [
+        {
+          "severity": "medium",
+          "method": "other"
+        }
+      ],
+      "description": "PyJWT: Non-canonical signature segments enable raw-token revocation bypass",
+      "affects": [
+        {
+          "ref": "pkg:pypi/pyjwt@2.8.0?package-id=72252d824d4d84b1",
+          "versions": [
+            {
+              "version": "2.8.0",
+              "status": "affected"
+            },
+            {
+              "version": "2.14.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "id": "GHSA-hxm8-2xgr-2p9m",
+          "source": {
+            "name": "OSV",
+            "url": "https://osv.dev/vulnerability/GHSA-hxm8-2xgr-2p9m"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "vulnerability/c262cce2f7dc",
+      "id": "CVE-2026-102270",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/CVE-2026-102270"
+      },
+      "ratings": [
+        {
+          "severity": "medium",
+          "method": "other"
+        }
+      ],
+      "description": "PyJWT: ReDoS vulnerability when calling the `is_pem_format` function.",
+      "affects": [
+        {
+          "ref": "pkg:pypi/pyjwt@2.8.0?package-id=72252d824d4d84b1",
+          "versions": [
+            {
+              "version": "2.8.0",
+              "status": "affected"
+            },
+            {
+              "version": "2.14.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "id": "GHSA-jwrc-g2q2-pq5p",
+          "source": {
+            "name": "OSV",
+            "url": "https://osv.dev/vulnerability/GHSA-jwrc-g2q2-pq5p"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "vulnerability/5fb7c32723f8",
+      "id": "CVE-2026-102275",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/CVE-2026-102275"
+      },
+      "ratings": [
+        {
+          "severity": "medium",
+          "method": "other"
+        }
+      ],
+      "description": "PyJWT accepts inconsistent OKP x/d JWKs, causing public/private key identity confusion",
+      "affects": [
+        {
+          "ref": "pkg:pypi/pyjwt@2.8.0?package-id=72252d824d4d84b1",
+          "versions": [
+            {
+              "version": "2.8.0",
+              "status": "affected"
+            },
+            {
+              "version": "2.15.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "id": "GHSA-x33g-cr3x-6449",
+          "source": {
+            "name": "OSV",
+            "url": "https://osv.dev/vulnerability/GHSA-x33g-cr3x-6449"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "vulnerability/1fe924c86442",
+      "id": "CVE-2026-48522",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/CVE-2026-48522"
+      },
+      "ratings": [
+        {
+          "severity": "medium",
+          "method": "other"
+        }
+      ],
+      "description": "PyJWKClient: missing scheme allowlist enables CVE-2024-21643-class SSRF + token forgery via file://, ftp://, data: schemes",
+      "affects": [
+        {
+          "ref": "pkg:pypi/pyjwt@2.8.0?package-id=72252d824d4d84b1",
+          "versions": [
+            {
+              "version": "2.8.0",
+              "status": "affected"
+            },
+            {
+              "version": "2.13.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "id": "GHSA-993g-76c3-p5m4",
+          "source": {
+            "name": "OSV",
+            "url": "https://osv.dev/vulnerability/GHSA-993g-76c3-p5m4"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "vulnerability/1352ec9289c7",
+      "id": "CVE-2026-48525",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/CVE-2026-48525"
+      },
+      "ratings": [
+        {
+          "severity": "medium",
+          "method": "other"
+        }
+      ],
+      "description": "PyJWT: Unauthenticated DoS via unbounded Base64URL decoding of unused payload segment in b64=false detached JWS",
+      "affects": [
+        {
+          "ref": "pkg:pypi/pyjwt@2.8.0?package-id=72252d824d4d84b1",
+          "versions": [
+            {
+              "version": "2.8.0",
+              "status": "affected"
+            },
+            {
+              "version": "2.13.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "id": "GHSA-w7vc-732c-9m39",
+          "source": {
+            "name": "OSV",
+            "url": "https://osv.dev/vulnerability/GHSA-w7vc-732c-9m39"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "vulnerability/4f45cb6c41e6",
+      "id": "CVE-2026-48524",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/CVE-2026-48524"
+      },
+      "ratings": [
+        {
+          "severity": "low",
+          "method": "other"
+        }
+      ],
+      "description": "PyJWKClient unbounded JWKS endpoint requests via attacker-controlled kid values (DoS)",
+      "affects": [
+        {
+          "ref": "pkg:pypi/pyjwt@2.8.0?package-id=72252d824d4d84b1",
+          "versions": [
+            {
+              "version": "2.8.0",
+              "status": "affected"
+            },
+            {
+              "version": "2.13.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "id": "GHSA-fhv5-28vv-h8m8",
+          "source": {
+            "name": "OSV",
+            "url": "https://osv.dev/vulnerability/GHSA-fhv5-28vv-h8m8"
+          }
+        }
       ]
     }
   ],
