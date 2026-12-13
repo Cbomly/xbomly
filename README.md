@@ -106,7 +106,9 @@ Claude Code:
 
 Then ask: "Make this repo quantum-safe".
 
-Claude desktop app: open Customize > Plugins, choose Add > Add marketplace > Add from a repository, enter
+Claude app and claude.ai: add Xbomly from
+[Claude's plugin directory](https://claude.ai/customize/plugins/id/054980af-6378-486b-869e-deb84d52cacf%40anthropic-plugin-directory?via=directory)
+(the skill without the local tools). For the skill plus the tools in the desktop app, open Customize > Plugins, choose Add > Add marketplace > Add from a repository, enter
 `Cbomly/xbomly`, then install Xbomly.
 
 Codex:
