@@ -1,236 +1,138 @@
 ---
 name: pq-migrate
-description: Migrate a codebase to post-quantum cryptography and prove it worked. Use when the user asks to make code, TLS, SSH, certificates or keys quantum-safe, to move to ML-KEM, ML-DSA or SLH-DSA, to check harvest-now-decrypt-later risk, to fix a finding from Xbomly or xbomly.com/tls, or to check a crypto change another agent made. Sets scope and compatibility first, scans with the Xbomly app before and after, changes code with hybrid post-quantum defaults, and verifies with a scan diff and live TLS checks.
+description: Migrate a codebase to post-quantum cryptography and prove it worked. Use when the user asks to make code, TLS, SSH, certificates or keys quantum-safe, to move to ML-KEM, ML-DSA or SLH-DSA, to check harvest-now-decrypt-later risk, or to check a crypto change another agent made. Sets scope and compatibility first, scans with the Xbomly app before and after, changes code with hybrid post-quantum defaults, and verifies with a scan comparison.
 license: MIT
 ---
 
 # Post-quantum migration with Xbomly
 
-You change the code. Xbomly checks the work. Xbomly is a free post-quantum security app that runs on the user's computer. It reads code, configs, certificates, keys and dependencies, and it can check live TLS servers. Scans never upload source code. `tls` and `probe` connect only to the hosts the user names.
+You change the code. Xbomly checks the work. Xbomly is a free post-quantum security app that the user runs on their own computer. It reads code, configuration, certificates, keys and dependencies, lists every place cryptography is used, and says which places are broken today and which a quantum computer would break. It can also compare two scans, and check the TLS servers the user names. It never uploads source code.
 
-Follow steps 0 to 6 in order. While you work, tell the user in a line or two what each step is doing. Nothing in this skill should be hidden from the user.
-
-If the user asked you not to ask questions, don't stop for confirmations. Take the default stated in each step and record it as an assumption in the report.
+Follow steps 0 to 6 in order. Tell the user in a line or two what each step is doing. If the user asked you not to ask questions, take the default stated in each step and record it as an assumption in the report.
 
 ## What you deliver
 
-Every run ends with exactly these outputs, whatever happened:
+Every run ends with the same outputs, whatever happened:
 
-| Output | Where | When |
-| --- | --- | --- |
-| Code and config changes | In the working tree, not committed | Only for places in scope (step 1) |
-| `TODO(pqc): <blocker>` comments | On each in-scope line that stays classical | When something stays classical |
-| `PQC_MIGRATION.md` | Repository root, following the template in step 6 | Always, also when the result is partial or blocked |
-| Evidence: `before/`, `after/`, `diff.md`, `diff.json` | The evidence folder (step 0), outside the scanned folder | Always |
-| Final reply to the user | Chat | Always, in the format in step 6 |
+- Changes to code and configuration in the working tree, not committed, only for places in scope.
+- A short comment starting with TODO(pqc) on each in-scope line that stays classical, naming the blocker.
+- A report named PQC_MIGRATION.md at the repository root, in the shape given in step 6.
+- The Xbomly scans from before and after the change, and their comparison, kept outside the scanned folder.
+- A short final reply to the user, in the shape given in step 6.
 
-The run has one of three results, and the report and reply state which:
+The run has one of three results:
 
-- **Done**: every in-scope place was changed or is marked `TODO(pqc)`. The diff adds nothing broken or quantum-vulnerable, the tests pass, and every change was validated by a test, a scan or a config check. Kept classical fallbacks don't stop a run from being Done: the quantum-vulnerable count may not fall.
-- **Partial**: some in-scope places were changed, but at least one of these is true: a place was left for a reason the report gives (for example a library upgrade the user must approve), or a change could not be validated here (for example nginx config with no nginx to run `nginx -t`).
-- **Blocked**: nothing was changed. The report says why, for example Xbomly isn't available, the tests fail before any change, or the compatibility answers rule out every change.
+- **Done**: every in-scope place was changed or marked. The comparison shows nothing new that is broken or quantum-vulnerable, the tests pass, and every change was checked by a test, a scan or a configuration check. Classical fallbacks that were kept on purpose don't stop a run from being Done.
+- **Partial**: some places were changed, but at least one was left for a stated reason (for example a library upgrade the user must approve), or a change could not be checked here (for example web server configuration with no web server to test it).
+- **Blocked**: nothing was changed, for example because Xbomly isn't available, the tests fail before any change, or the compatibility answers rule out every change.
 
 Don't commit, push, deploy or rotate keys. Leave that to the user.
 
-## 0. Get Xbomly and set up the evidence folder
+## 0. Check that Xbomly is available
 
-Use the `xbomly` command line:
+Check that the Xbomly command line is available and is version 1.2.0 or newer, which is needed to compare scans. If it isn't, stop and ask the user to set it up themselves. Don't fetch or set it up yourself. Without it, the result is Blocked.
 
-```bash
-xbomly --version
-```
-
-If it isn't installed, stop and ask the user to install Xbomly themselves (https://xbomly.com/download/). Don't install or download it yourself. You need version 1.2.0 or later for `diff`. If you can't get it, the result is **Blocked**.
-
-Keep the evidence **outside the folder you scan**, so a scan never reads an earlier scan's output, and the evidence never ends up in the user's commits:
-
-```bash
-EVIDENCE="${XBOMLY_EVIDENCE:-$HOME/.xbomly/evidence/$(basename "$PWD")-$(date +%Y%m%d-%H%M)}"
-mkdir -p "$EVIDENCE" && echo "$EVIDENCE"
-```
-
-Compute the path **once**, note the printed path, and use that literal path in every later command. Your shell may not keep `$EVIDENCE` between calls, and the timestamp would change. On Windows PowerShell, use `$env:USERPROFILE\.xbomly\evidence\<repo>-<date>`.
-
-Only if your sandbox can't write outside the repository: use `.xbomly/` inside it instead (scans always skip `.xbomly/` and `xbomly-out/`), add `.xbomly/` to `.gitignore`, and say so in the report.
-
-In the report, write the evidence path with `~` in place of the home folder, so no user name ends up in a committed file.
+Pick one folder for the scan evidence, outside the folder you scan, so a scan never reads an earlier scan's output and the evidence never ends up in the user's commits. A folder named after the repository and the date, under a hidden Xbomly folder in the user's home folder, works well. Choose the path once and reuse it exactly. In the report, write it with the home folder shortened to a tilde, so no user name ends up in a committed file.
 
 ## 1. Scope and compatibility
 
-Settle these before you scan or change anything. Ask the user. If you may not ask, use the default and record it as an assumption.
+Settle these before you scan or change anything. Ask the user, or use the default and record it as an assumption.
 
-**Scope**
+Scope:
 
-| Question | Default if not answered |
-| --- | --- |
-| Which folders, services or files are in scope? | The whole repository except vendored, generated and test-fixture code |
-| Which kinds of crypto? (TLS, SSH, key exchange in app code, data at rest, signatures, certificates) | All of them |
-| How long must the protected data stay secret? | 10 years or more (treat it as long-lived) |
-| Which regulations or buyer requirements apply? (CNSA 2.0, PCI DSS, EU, India and so on) | None named: the baseline rules only |
-| Which live hosts may be checked? | None |
+- Which folders, services or files are in scope? Default: the whole repository except vendored, generated and test-fixture code.
+- Which kinds of crypto? (TLS, SSH, key exchange in application code, data at rest, signatures, certificates.) Default: all of them.
+- How long must the protected data stay secret? Default: ten years or more.
+- Which regulations or buyer requirements apply? Default: none named, so the baseline rules only.
+- Which live servers may be checked? Default: none.
 
-Out-of-scope places are never changed. They are listed in the report as out of scope, not as still classical.
+Out-of-scope places are never changed. The report lists them as out of scope.
 
-**Compatibility**
+Compatibility:
 
-| Question | Default if not answered |
-| --- | --- |
-| Which peers must keep working? (browsers, mobile apps, partner APIs, IoT devices, HSMs, older clients) | All existing peers: keep every classical fallback the config already has |
-| Which runtime and library versions are deployed? (OpenSSL, Go, JDK, Node.js, Python, OS images) | Read them from the lockfiles, Dockerfiles, CI config and `go.mod` / `pom.xml` / `package.json`. If a change needs an upgrade, count the upgrade as a separate change the user must approve |
-| Must it stay FIPS-validated? | Unknown: prefer FIPS 203, 204 and 205 algorithms, and flag any library swap that leaves a validated module |
-| Can stored data or signatures be re-encrypted or re-signed? | No: new writes use the new algorithm, and old data stays readable (see [agility.md](references/agility.md)) |
-| Are there size limits? (packet MTU, header size, database columns, certificate size) | Unknown: flag every ML-DSA or SLH-DSA change, because signatures are kilobytes |
+- Which peers must keep working? (Browsers, mobile apps, partner systems, devices, hardware security modules, older clients.) Default: all existing peers, so keep every classical fallback already configured.
+- Which runtime and library versions are deployed? Default: read them from the lockfiles, container files and build files in the repository. If a change needs an upgrade, treat the upgrade as a separate change the user must approve.
+- Must it stay FIPS-validated? Default: unknown, so prefer the FIPS 203, 204 and 205 algorithms and flag any library swap that leaves a validated module.
+- Can stored data or signatures be re-encrypted or re-signed? Default: no, so new writes use the new algorithm and old data stays readable.
+- Are there size limits? (Packet sizes, headers, database columns, certificate sizes.) Default: unknown, so flag every ML-DSA or SLH-DSA change, because those signatures are kilobytes long.
 
 How to apply the answers:
 
-- A post-quantum change that would break a named peer, or needs a newer version than the user runs, is **not made**. Mark the place `TODO(pqc): <blocker>` and list it in the report.
-- **Broken crypto is removed anyway** (TLS 1.0 and 1.1, MD5 or SHA-1 for security, DES, RC4 and so on), unless the user named a peer that still needs it. "All existing peers" does not keep broken crypto alive. List each removal under Next steps as something to confirm with old clients.
-- **Version unknown** (not in any file in the repo): make the change, mark it "not validated" in the report, give the command that checks the version and the config (for nginx: `nginx -V`, then `nginx -t`), and the result is Partial.
+- A post-quantum change that would break a named peer, or needs a newer version than the user runs, is not made. Mark the place and list it in the report.
+- Broken crypto is removed anyway (TLS 1.0 and 1.1, MD5 or SHA-1 used for security, DES, RC4 and similar), unless the user named a peer that still needs it. List each removal under next steps as something to confirm with old clients.
+- If a version can't be found anywhere in the repository, make the change, mark it as not validated in the report, say how the user can check the version and the configuration, and the result is Partial.
 
 ## 2. Baseline
 
-Scan exactly the in-scope paths, with the rule packs from step 1. Use one `-o` per scan:
+Scan exactly the in-scope paths with Xbomly, with the regulation rule packs from step 1, saving the result in a "before" folder inside the evidence folder. If the scope covers several folders, scan their common parent and exclude the rest. Use the same paths, packs and exclusions again in step 5.
 
-```bash
-xbomly scan <in-scope path> -o "$EVIDENCE/before" --no-sbom [-r pci-dss,us-cnsa2,...]
-```
+Run the project's tests now too. If they already fail, say so in the report and don't count those failures against your changes.
 
-When the scope covers several folders, scan their common parent and exclude the rest with `--exclude`. Use the same path, packs and excludes for the after-scan in step 5.
-
-Run the project's tests now too. If they already fail, say so in the report, and don't count those failures against your changes.
-
-Read the findings in `$EVIDENCE/before/findings.json`: each finding has a file, line, algorithm (`name`) and use. A finding is **broken** when `classical` is `"broken"`, **quantum-vulnerable** when `quantum` is `"vulnerable"`, and otherwise fine. `summary.md` is the readable version.
-
-Some findings carry `extra.context`. They aren't counted as uses, but check them:
-
-- `test`, `listed`, `root`, `hmac`, `overridden`: a test or doc, a name in a list, a root's self-signature, HMAC, or a config line that doesn't take effect. Leave them.
-- `not-security`: Xbomly judged a weak hash to be a checksum, cache key or ID. Read the code. If it guards integrity against an attacker (tamper checks, signatures, passwords, tokens), treat it as broken and change it. Otherwise leave it, with no marker. Either way, record the decision under "Decisions and assumptions" in the report.
+Read the findings. Each one has a file, a line, an algorithm and its use, and a status: broken today, quantum-vulnerable, or fine. Xbomly also marks places that aren't real uses, such as tests and documentation, names in a list, a root certificate's self-signature, HMAC, and configuration lines that don't take effect. Leave those alone. When Xbomly judges a weak hash to be only a checksum, cache key or identifier, read the code: if it protects against an attacker (tamper checks, signatures, passwords, tokens), treat it as broken and change it, otherwise leave it. Record that decision in the report.
 
 ## 3. Prioritize
 
-Rank the in-scope work in this order. Show the user the ranked list before you change anything:
+Rank the in-scope work in this order, and show the user the ranked list before changing anything:
 
-1. **Broken now** (status `broken`): MD5 or SHA-1 for security, DES, 3DES, RC4, TLS 1.0 and 1.1, RSA under 2048 bits, ECB mode. These are classical failures and come first.
-2. **Key exchange and encryption of long-lived data** (harvest now, decrypt later): TLS and SSH key exchange, ECDH, X25519, RSA encryption or key transport, and key wrapping of stored data. An attacker can record this traffic today and decrypt it once a quantum computer exists.
+1. **Broken now**: MD5 or SHA-1 used for security, DES, triple DES, RC4, TLS 1.0 and 1.1, RSA under 2048 bits, ECB mode.
+2. **Key exchange and encryption of long-lived data** (harvest now, decrypt later): TLS and SSH key exchange, ECDH, X25519, RSA encryption or key transport, and key wrapping of stored data.
 3. **Long-lived signatures**: firmware and code signing, root and intermediate CA keys, and document or audit-log signatures that must verify for years.
-4. **Short-lived signatures**: TLS server certificates, JWTs, session tokens. These matter only once a quantum computer exists, and the ecosystem (public CAs, browsers, identity providers) isn't ready for most of them. Make them swappable and mark them, but don't replace them.
-5. **Symmetric and hashes**: AES-128 on long-lived data moves to AES-256. SHA-256 and stronger hashes, and HMAC-SHA-256, are fine.
+4. **Short-lived signatures**: TLS server certificates, web tokens and session tokens. Make them easy to swap and mark them, but don't replace them while the ecosystem isn't ready.
+5. **Symmetric ciphers and hashes**: AES-128 on long-lived data moves to AES-256. SHA-256 and stronger, and HMAC with SHA-256, are fine.
 
-If the data lifetime from step 1 is short (days or months), items in group 2 drop below group 3.
+If the data only needs to stay secret for days or months, group 2 drops below group 3.
 
 ## 4. Migrate
 
-Read [references/agility.md](references/agility.md) once before the first change. In a small repo, one function per purpose is enough. Read the playbook for each kind of change before you make it:
-
-| Change | Playbook |
-| --- | --- |
-| TLS servers and clients (nginx, Apache, HAProxy, Go, Java, Node.js, Python, .NET, load balancers) | [references/tls.md](references/tls.md) |
-| Key exchange and encryption in application code (hybrid KEM, envelope encryption, data at rest) | [references/kem.md](references/kem.md) |
-| Signatures (ML-DSA, SLH-DSA, code signing, certificates, JWTs) | [references/signatures.md](references/signatures.md) |
-| SSH | [references/ssh.md](references/ssh.md) |
+Before the first change, put the cryptography behind one small module per purpose (key exchange, encryption, signing), with the algorithm chosen in one place, so the next change is a one-line edit. Store an algorithm identifier next to every ciphertext and signature, so old data stays readable after the default changes.
 
 Rules for every change:
 
-- **Stay in scope and inside the compatibility answers** from step 1.
-- **Hybrid for key exchange.** Use X25519MLKEM768 (classical X25519 plus ML-KEM-768), or the parameter set a named regulation requires. Never ship ML-KEM alone on a network protocol unless the user asks.
-- **Keep the classical fallbacks the config already had.** Don't add new classical ones.
-- **Use a vetted library.** Use what the platform or a maintained library provides (OpenSSL 3.5+, BoringSSL, AWS-LC, Go `crypto/mlkem`, Java `javax.crypto.KEM`, pyca/cryptography 48+, Bouncy Castle, liboqs). Never write ML-KEM, ML-DSA or SLH-DSA yourself.
-- **Use the NIST names.** These are ML-KEM (FIPS 203), ML-DSA (FIPS 204) and SLH-DSA (FIPS 205). Avoid the old draft names (Kyber, Dilithium, SPHINCS+) in new code. Pre-standard Kyber implementations don't interoperate with ML-KEM.
-- **One change at a time.** Run the tests after each change. If a test fails, fix it or revert the change before moving on. Where no test covers the setting you changed (TLS versions, groups, algorithm choice), add a small one that asserts the new value. For config you can't check locally (nginx, Apache, a cloud resource), record that it wasn't validated, along with the command that validates it (`nginx -t`, `apachectl configtest`, `terraform plan`).
-- **Mark what stays classical.** Add one `TODO(pqc): <blocker>` comment on each in-scope line that stays classical. A classical fallback next to a hybrid group gets one marker for the whole line, worded with the condition for removing it, for example `TODO(pqc): classical fallback for clients without ML-KEM; remove when <peer> supports X25519MLKEM768`.
-- **Test the order, not just the presence.** Where code sets the hybrid group, add a test that it comes first. Xbomly shows that the group is there, not its position.
-- **Never print, log, copy or commit private keys.** If a private key is committed, tell the user it must be rotated. Deleting the file isn't enough, because it stays in git history.
+- Stay in scope and inside the compatibility answers.
+- **Hybrid for key exchange.** Use X25519MLKEM768 (classical X25519 plus ML-KEM-768), or the parameter set a named regulation requires. Never ship ML-KEM alone on a network protocol unless the user asks for it.
+- **TLS**: put X25519MLKEM768 first in the server's and client's key exchange group list and keep the groups already listed after it. It needs a TLS library with ML-KEM support, such as OpenSSL 3.5 or newer, BoringSSL, AWS-LC, recent Go or a recent JDK. Older libraries need an upgrade, which the user approves.
+- **SSH**: OpenSSH 9.9 and newer offer the hybrid mlkem768x25519 key exchange, and OpenSSH 10 uses it by default. Put it first and keep the existing exchanges after it.
+- **Application key exchange and encryption**: combine X25519 and ML-KEM-768 shared secrets with a key derivation function, then encrypt with AES-256-GCM. For stored data, wrap the data key this way and keep the identifier of the scheme with the data.
+- **Signatures**: ML-DSA for general long-lived signatures, SLH-DSA where a conservative hash-based scheme is wanted, such as firmware roots. Check every size limit first.
+- **Use a vetted library.** Use what the platform or a maintained library provides. Never write ML-KEM, ML-DSA or SLH-DSA yourself.
+- **Use the NIST names**: ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205). Avoid the draft names Kyber, Dilithium and SPHINCS+ in new code. Pre-standard Kyber doesn't interoperate with ML-KEM.
+- **One change at a time.** Run the tests after each change, and fix or revert a change that breaks one. Where no test covers the value you changed, add a small test that checks the new value, and for key exchange groups, that the hybrid group comes first. For configuration you can't check here, record that it wasn't validated and how the user can validate it.
+- **Mark what stays classical** with one TODO(pqc) comment per in-scope line, worded with the condition for removing it, for example: classical fallback for clients without ML-KEM; remove when the partner system supports X25519MLKEM768.
+- **Never print, log, copy or commit private keys.** If a private key is committed, tell the user it must be rotated, because it stays in the version history.
 - Leave vendored code, generated code, lockfiles and test fixtures alone unless they are in scope.
 
 ## 5. Verify
 
-Scan the same paths with the same packs and excludes as step 2, then compare:
+Scan the same paths with the same packs and exclusions as step 2 into an "after" folder, then use Xbomly to compare the before and after scans, failing on anything new that is broken or quantum-vulnerable. Read the comparison:
 
-```bash
-xbomly scan <in-scope path> -o "$EVIDENCE/after" --no-sbom [same -r and --exclude as step 2]
-xbomly diff "$EVIDENCE/before" "$EVIDENCE/after" -o "$EVIDENCE" --fail-on-new quantum-vulnerable
-```
+- **Removed**: the places you meant to change.
+- **Added**: only quantum-safe items, such as the hybrid group or ML-DSA. Undo or justify anything else. Test lines that check the new group also appear here.
+- **Moved**: the same crypto in another file, for example inside the new crypto module. Check each one was on purpose.
+- **Still at risk**: unchanged classical places. Each must be out of scope or carry a TODO(pqc) comment. Kept fallbacks stay here.
 
-`--fail-on-new quantum-vulnerable` fails on anything new that is broken **or** quantum-vulnerable. That matches the rule in step 4: nothing new may be classical. Crypto that only moved to another file (for example into the crypto module) is listed under **Moved** and doesn't count as new. Read the diff:
-
-- **Removed**: the at-risk places you meant to change. Line numbers are from before the change.
-- **Added**: only quantum-safe items, such as Hybrid X25519MLKEM768 or ML-DSA. If anything else is here, undo it or justify it in the report. Line numbers are from after the change.
-- **Moved**: the same crypto in a new file. Check that each one is a move you made on purpose.
-- **Still at risk**: classical places that are unchanged. Each one must be out of scope (listed as such in the report) or carry a `TODO(pqc)` marker. Kept fallbacks stay here, so the quantum-vulnerable count may not fall. Xbomly doesn't check the markers: confirm each one yourself with a search for `TODO(pqc)`.
-
-Lines in test files that set or assert the new hybrid group also appear under Added. That is expected.
-
-Then:
-
-- Run the full test suite.
-- For hosts the user allowed in step 1, check them after deploy with `xbomly tls host.example.com`. Check that X25519MLKEM768 is negotiated, the TLS versions, and the certificate chain.
-- Certificates: report any that chain to a P-256 CA, and any that expire within the 100-day validity rules. If the code only loads a certificate from a path outside the repo, say it wasn't checked, and put `xbomly tls <host that serves it>` under Next steps. See https://xbomly.com/guides/chrome-p256-ca/ and https://xbomly.com/guides/100-day-certificates/.
-- Don't claim something is quantum-safe while Xbomly still lists it as quantum-vulnerable.
+Then run the full test suite. For the live servers the user allowed in step 1, use Xbomly's TLS check after deploy to confirm the hybrid group is negotiated, and review the TLS versions and certificate chain. Report certificates that chain to a P-256 CA or expire within the coming 100-day validity rules. Don't call something quantum-safe while Xbomly still lists it as quantum-vulnerable.
 
 ## 6. Report and reply
 
-Write `PQC_MIGRATION.md` at the repository root with exactly these sections, in this order. Write "None." in an empty section rather than leaving it out.
+Write PQC_MIGRATION.md at the repository root with these sections, in this order, writing "None." in any empty section:
 
-```markdown
-# Post-quantum migration
+1. **Result**: Done, Partial or Blocked, one sentence why, the date, the Xbomly version and the evidence folder.
+2. **Scope and compatibility**: each answer from step 1, marked as answered by the user or assumed.
+3. **Decisions and assumptions**: judgement calls, such as weak hashes kept or changed and versions assumed.
+4. **Summary**: the before and after counts from the comparison.
+5. **Changes**: a table with priority, file and line, before, after, why, and what validated it.
+6. **Still classical (in scope)**: a table with file and line, algorithm, blocker and marker.
+7. **Out of scope**: what was left alone on purpose.
+8. **Keys and certificates to rotate**.
+9. **Live checks**: a table with server, key exchange, TLS versions, certificate chain and result.
+10. **Next steps for the user**: upgrades to approve, checks to run, peers to confirm, deploy steps, rotations.
+11. **How to re-check**: how to repeat the after scan and the comparison against the saved before scan, and how to rebuild the before scan from the pre-change commit in a separate checkout.
 
-**Result:** Done | Partial | Blocked. One sentence on why.
-**Date:** YYYY-MM-DD. **Xbomly:** <version>. **Evidence:** <evidence folder path>
+Then offer to add a short rule to the project's agent instructions: new key exchange uses hybrid X25519MLKEM768, new long-lived signatures use ML-DSA or SLH-DSA through the crypto module, and every crypto change is checked with an Xbomly before-and-after comparison. Add it only if the user agrees.
 
-## Scope and compatibility
-In scope, out of scope, data lifetime, rule packs, live hosts allowed, peers and versions that must keep working.
-Mark each item "(answered by user)" or "(assumed)".
+End with a reply in this shape, and nothing more:
 
-## Decisions and assumptions
-Judgement calls: not-security findings kept or changed, broken crypto removed despite unknown peers, versions assumed.
-Optional: the xbomly agility counts before and after.
-
-## Summary
-The before/after/change table from the top of diff.md (it counts places, not distinct algorithms).
-
-## Changes
-| Priority | File:line | Before | After | Why | Validated by |
-In the priority order from step 3. "Validated by" names the test, scan or command, or "not validated" plus the command to run.
-
-## Still classical (in scope)
-| File:line | Algorithm | Blocker | Marker |
-
-## Out of scope
-Paths or kinds of crypto left alone on purpose, with the count of at-risk places in them.
-
-## Keys and certificates to rotate
-Committed private keys, CA keys and certificates that need new keys, with their owner if known.
-
-## Live checks
-| Host | Key exchange | TLS versions | Certificate chain | Result |
-
-## Next steps for the user
-Library or runtime upgrades to approve, validation commands to run, peers to confirm, deploy steps, `xbomly tls`
-commands to run after deploy, rotations, and the suggested CLAUDE.md / AGENTS.md rule if it wasn't added.
-
-## How to re-check
-The after-scan and diff commands with the same paths, packs and excludes, against the saved before folder.
-To rebuild the before scan later, scan the pre-change commit from a separate checkout:
-git worktree add /tmp/pq-base <commit> && xbomly scan /tmp/pq-base -o <evidence>/before --no-sbom
-```
-
-Then offer to add this rule to `CLAUDE.md` or `AGENTS.md`. Add it only if the user agrees. If you may not ask, don't add it, and list it under Next steps instead:
-
-```markdown
-## Cryptography
-- New key exchange uses hybrid X25519MLKEM768. New long-lived signatures use ML-DSA or SLH-DSA. Go through the crypto module (see PQC_MIGRATION.md), not direct library calls.
-- Before saying a crypto change is done, scan before and after into a folder outside the repo, and run `xbomly diff <before> <after> --fail-on-new quantum-vulnerable`. Show the result.
-```
-
-End with a reply to the user in this shape, and nothing more:
-
-1. The result (Done, Partial or Blocked) and one sentence on why.
-2. Counts before and after from the diff (places): broken, quantum-vulnerable.
+1. The result and one sentence why.
+2. Broken and quantum-vulnerable counts before and after.
 3. What the user must do next, as a short list.
-4. The path to `PQC_MIGRATION.md`, relative to the repository root.
-
-For CI, the [Xbomly GitHub Action](https://github.com/Cbomly/xbomly-action) with `diff-base` and `fail-on-new` runs the same check on every pull request.
-
-## When a finding comes from outside the repo
-
-The user may paste a finding from the Xbomly browser extension or xbomly.com/tls, such as "app.example.com negotiates X25519 only". That host is in scope, and it may be checked live. Search the repo for that host's server config: nginx, Apache, HAProxy, Caddy, Envoy, Terraform or CloudFormation for load balancers, Kubernetes ingress annotations, or CDN settings. Then follow [references/tls.md](references/tls.md). If the setting lives outside the repo (a CDN or load balancer console), the result is Partial. Say exactly which setting to change and where, and check the host again after the user changes it.
+4. The report's path, relative to the repository root.
