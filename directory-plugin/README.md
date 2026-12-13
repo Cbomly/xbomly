@@ -11,10 +11,9 @@ still classical.
 
 ## What it runs
 
-The plugin is the skill on its own. It sets up nothing, fetches nothing, starts no server and runs no hooks. The
-skill asks Claude to use the Xbomly command line, which you set up yourself from the Xbomly website. If Xbomly is
-missing, Claude stops and asks you to set it up. Claude uses Xbomly to scan a folder, to compare two scans, and to
-check the TLS servers you name.
+The plugin is the skill on its own. It adds nothing to your computer, starts no server and runs no hooks. The
+skill asks Claude to use Xbomly, which you get yourself from the Xbomly website. If Xbomly is missing, Claude stops
+and tells you. Claude uses Xbomly to scan a folder, to compare two scans, and to check the TLS servers you name.
 
 ## What it sends
 

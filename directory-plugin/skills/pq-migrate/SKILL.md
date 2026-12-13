@@ -23,14 +23,14 @@ Every run ends with the same outputs, whatever happened:
 The run has one of three results:
 
 - **Done**: every in-scope place was changed or marked. The comparison shows nothing new that is broken or quantum-vulnerable, the tests pass, and every change was checked by a test, a scan or a configuration check. Classical fallbacks that were kept on purpose don't stop a run from being Done.
-- **Partial**: some places were changed, but at least one was left for a stated reason (for example a newer library version the user must approve), or a change could not be checked here (for example web server configuration with no web server to test it).
+- **Partial**: some places were changed, but at least one was left for a stated reason (for example a library change the user must approve), or a change could not be checked here (for example web server configuration with no web server to test it).
 - **Blocked**: nothing was changed, for example because Xbomly isn't available, the tests fail before any change, or the compatibility answers rule out every change.
 
-Don't commit, push, deploy or rotate keys. Leave that to the user.
+Leave version control, releases and key rotation to the user.
 
 ## 0. Check that Xbomly is available
 
-Check that Xbomly is available to you, at version 1.2.0 or newer, which can compare two scans. If it isn't, stop and tell the user; the result is Blocked.
+Check that Xbomly can scan and compare two scans here. If it can't, stop and tell the user; the result is Blocked.
 
 Pick one folder for the scan evidence, outside the folder you scan, so a scan never reads an earlier scan's output and the evidence never ends up in the user's commits. A folder named after the repository and the date, under a hidden Xbomly folder in the user's home folder, works well. Choose the path once and reuse it exactly. In the report, write it with the home folder shortened to a tilde, so no user name ends up in a committed file.
 
@@ -51,14 +51,14 @@ Out-of-scope places are never changed. The report lists them as out of scope.
 Compatibility:
 
 - Which peers must keep working? (Browsers, mobile apps, partner systems, devices, hardware security modules, older clients.) Default: all existing peers, so keep every classical fallback already configured.
-- Which runtime and library versions are deployed? Default: read them from the dependency and build files in the repository. If a change needs a newer version, treat moving to it as a separate change the user must approve.
+- Which runtime and library versions are in use? Default: read them from the dependency and build files in the repository. If a change needs a different library version, treat that as a separate change the user must approve.
 - Must it stay FIPS-validated? Default: unknown, so prefer the FIPS 203, 204 and 205 algorithms and flag any library swap that leaves a validated module.
 - Can stored data or signatures be re-encrypted or re-signed? Default: no, so new writes use the new algorithm and old data stays readable.
 - Are there size limits? (Packet sizes, headers, database columns, certificate sizes.) Default: unknown, so flag every ML-DSA or SLH-DSA change, because those signatures are kilobytes long.
 
 How to apply the answers:
 
-- A post-quantum change that would break a named peer, or needs a newer version than the user runs, is not made. Mark the place and list it in the report.
+- A post-quantum change that would break a named peer, or needs a library version the user doesn't run, is not made. Mark the place and list it in the report.
 - Broken crypto is removed anyway (TLS 1.0 and 1.1, MD5 or SHA-1 used for security, DES, RC4 and similar), unless the user named a peer that still needs it. List each removal under next steps as something to confirm with old clients.
 - If a version can't be found anywhere in the repository, make the change, mark it as not validated in the report, say how the user can check the version and the configuration, and the result is Partial.
 
@@ -90,8 +90,8 @@ Rules for every change:
 
 - Stay in scope and inside the compatibility answers.
 - **Hybrid for key exchange.** Use X25519MLKEM768 (classical X25519 plus ML-KEM-768), or the parameter set a named regulation requires. Never ship ML-KEM alone on a network protocol unless the user asks for it.
-- **TLS**: put X25519MLKEM768 first in the server's and client's key exchange group list and keep the groups already listed after it. It needs a TLS library with ML-KEM support, such as OpenSSL 3.5 or newer, BoringSSL, AWS-LC, recent Go or a recent JDK. Older libraries need a newer version, which the user approves.
-- **SSH**: OpenSSH 9.9 and newer offer the hybrid mlkem768x25519 key exchange, and OpenSSH 10 uses it by default. Put it first and keep the existing exchanges after it.
+- **TLS**: put X25519MLKEM768 first in the server's and client's key exchange group list and keep the groups already listed after it. It needs a TLS library with ML-KEM support, such as current OpenSSL, BoringSSL, AWS-LC, Go or Java releases. If the project's library lacks it, record that as a blocker the user decides on.
+- **SSH**: current OpenSSH releases offer the hybrid mlkem768x25519 key exchange. Put it first and keep the existing exchanges after it.
 - **Application key exchange and encryption**: combine X25519 and ML-KEM-768 shared secrets with a key derivation function, then encrypt with AES-256-GCM. For stored data, wrap the data key this way and keep the identifier of the scheme with the data.
 - **Signatures**: ML-DSA for general long-lived signatures, SLH-DSA where a conservative hash-based scheme is wanted, such as firmware roots. Check every size limit first.
 - **Use a vetted library.** Use what the platform or a maintained library provides. Never write ML-KEM, ML-DSA or SLH-DSA yourself.
@@ -110,7 +110,7 @@ Scan the same paths with the same packs and exclusions as step 2 into an "after"
 - **Moved**: the same crypto in another file, for example inside the new crypto module. Check each one was on purpose.
 - **Still at risk**: unchanged classical places. Each must be out of scope or carry a TODO(pqc) comment. Kept fallbacks stay here.
 
-Then run the full test suite. For the live servers the user allowed in step 1, use Xbomly's TLS check after deploy to confirm the hybrid group is negotiated, and review the TLS versions and certificate chain. Report certificates that chain to a P-256 CA or expire within the coming 100-day validity rules. Don't call something quantum-safe while Xbomly still lists it as quantum-vulnerable.
+Then run the full test suite. For the live servers the user allowed in step 1, use Xbomly's TLS check once the change is live to confirm the hybrid group is negotiated, and review the TLS versions and certificate chain. Report certificates that chain to a P-256 CA or expire within the coming 100-day validity rules. Don't call something quantum-safe while Xbomly still lists it as quantum-vulnerable.
 
 ## 6. Report and reply
 
@@ -125,7 +125,7 @@ Write PQC_MIGRATION.md at the repository root with these sections, in this order
 7. **Out of scope**: what was left alone on purpose.
 8. **Keys and certificates to rotate**.
 9. **Live checks**: a table with server, key exchange, TLS versions, certificate chain and result.
-10. **Next steps for the user**: newer versions to approve, checks to run, peers to confirm, deploy steps, rotations.
+10. **Next steps for the user**: library changes to approve, checks to run, peers to confirm, release steps, key rotations.
 11. **How to re-check**: how to repeat the after scan and the comparison against the saved before scan, and how to rebuild the before scan from the pre-change commit in a separate checkout.
 
 Then offer to add a short rule to the project's agent instructions: new key exchange uses hybrid X25519MLKEM768, new long-lived signatures use ML-DSA or SLH-DSA through the crypto module, and every crypto change is checked with an Xbomly before-and-after comparison. Add it only if the user agrees.
