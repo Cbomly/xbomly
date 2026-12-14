@@ -7,6 +7,11 @@ working, scans the code before any change, moves key exchange to hybrid X25519ML
 ML-DSA or SLH-DSA, scans again, and compares the two scans. Every run ends with a `PQC_MIGRATION.md` file that says
 whether the migration is done, partial or blocked, what changed and what is still classical.
 
+## Commands
+
+In Claude Code: `/xbomly:plan` ranks what to change without changing code, `/xbomly:migrate` runs the whole
+migration, and `/xbomly:check` checks a change someone else made for new broken or quantum-vulnerable crypto.
+
 ## What it runs
 
 The plugin starts one local MCP server, `xbomly mcp`, through `uvx`. The first time, `uvx` downloads the `xbomly`
