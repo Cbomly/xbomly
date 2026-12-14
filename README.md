@@ -1,5 +1,7 @@
 # Xbomly
 
+[![Xbomly MCP server](https://mcprush.com/badge/xbomly-mcp/card.svg)](https://mcprush.com/to/xbomly-mcp?ref=badge)
+
 Xbomly finds the cryptography in your code and servers and writes it down: every algorithm, key, certificate and
 protocol, with the file and line. One scan writes a CycloneDX 1.6 CBOM, an SBOM, an AI BOM and a hardware BOM,
 plus PCI DSS 12.3.3 and 4.2.1.1 evidence. It is free and runs on your own computer. Your code is not uploaded.
