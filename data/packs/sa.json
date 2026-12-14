@@ -1,0 +1,55 @@
+{
+  "id": "sa",
+  "name": "Saudi Arabia: NCA National Cryptographic Standards (NCS-2:2026)",
+  "version": "2026.12",
+  "jurisdiction": "SA",
+  "review_status": "stable",
+  "summary": "For vendors selling to Saudi national entities, which must meet the NCA's National Cryptographic Standards.",
+  "extends": [
+    "baseline"
+  ],
+  "references": {
+    "nca-ncs-2-2026": {
+      "title": "National Cryptographic Standards (NCS-2:2026)",
+      "issuer": "National Cybersecurity Authority (NCA), Saudi Arabia",
+      "date": "2026-12-13",
+      "url": "https://www.nca.gov.sa/en/legislation?item=198&slug=frameworks-and-standard-list",
+      "status": "national standard: \"defines the minimum cryptography requirements to be met by national entities\"; each entity \"is required to choose and implement\" the MODERATE (128-bit) or ADVANCED (256-bit) level. Replaces NCS-1:2020. \"All cryptographic systems or solutions must be quantum-safe\" (section 2-5-1), through post-quantum algorithms, pre-shared keys or QKD, and a post-quantum algorithm \"must be used with approved classical asymmetric algorithms in a hybrid encryption scheme\" (2-5-2). Accepts ML-KEM-768/1024, FrodoKEM-976/1344, ML-DSA-65/87 and SLH-DSA; LMS and XMSS for stateful signatures. Deletes NIST P-256, BrainpoolP256r1 and Curve25519; elliptic curves start at P-384. RSA (modulus at least 3072 bits) and FFDH are MODERATE only. \"All certificates must include a post-quantum CA digital signature\" (5-1-7). No transition date.",
+      "deadline": "No transition date set",
+      "verified": "2026-12-14"
+    }
+  },
+  "rules": [
+    {
+      "id": "SA-PQC-001",
+      "title": "Quantum-vulnerable crypto in a product for Saudi national entities",
+      "severity": "high",
+      "message": "NCS-2:2026 says all cryptographic systems must be quantum-safe, and that post-quantum algorithms (ML-KEM, FrodoKEM, ML-DSA or SLH-DSA) must be used in a hybrid scheme with an approved classical algorithm. Classical-only RSA, Diffie-Hellman or elliptic-curve crypto does not meet it. The standard sets no transition date.",
+      "due": "No fixed date",
+      "references": [
+        "nca-ncs-2-2026"
+      ]
+    },
+    {
+      "id": "SA-CURVE-001",
+      "title": "Curve25519 is no longer an accepted curve in Saudi Arabia",
+      "severity": "medium",
+      "message": "NCS-2:2026 deleted NIST P-256, BrainpoolP256r1 and Curve25519 from its accepted curves. The MODERATE level starts at P-384 or BrainpoolP384r1; ADVANCED accepts P-521, Curve448 (X448 or Ed448) or BrainpoolP512r1.",
+      "due": "No fixed date",
+      "references": [
+        "nca-ncs-2-2026"
+      ]
+    },
+    {
+      "id": "SA-RSA-001",
+      "title": "RSA or Diffie-Hellman below 3072 bits",
+      "severity": "medium",
+      "message": "NCS-2:2026 accepts RSA only at the MODERATE level with a modulus of at least 3072 bits, and neither RSA nor finite-field Diffie-Hellman at the ADVANCED level. It notes RSA and FFDH will not be accepted in a later version.",
+      "due": "No fixed date",
+      "references": [
+        "nca-ncs-2-2026"
+      ]
+    }
+  ],
+  "checks": []
+}
