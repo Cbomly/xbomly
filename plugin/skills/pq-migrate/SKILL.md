@@ -153,7 +153,7 @@ xbomly diff "$EVIDENCE/before" "$EVIDENCE/after" -o "$EVIDENCE" --fail-on-new qu
 
 `--fail-on-new quantum-vulnerable` fails on anything new that is broken **or** quantum-vulnerable. That matches the rule in step 4: nothing new may be classical. Crypto that only moved to another file (for example into the crypto module) is listed under **Moved** and doesn't count as new. Read the diff:
 
-- **Removed**: the at-risk places you meant to change. Line numbers are from before the change.
+- **No longer detected**: the at-risk places you meant to change. Line numbers are from before the change. Each must be "no longer detected" (its file was read again); "unable to verify" means the after scan did not read that file, so check it by hand. This is not proof of a fix on its own: the report says what changed in the code and how it was validated.
 - **Added**: only quantum-safe items, such as Hybrid X25519MLKEM768 or ML-DSA. If anything else is here, undo it or justify it in the report. Line numbers are from after the change.
 - **Moved**: the same crypto in a new file. Check that each one is a move you made on purpose.
 - **Still at risk**: classical places that are unchanged. Each one must be out of scope (listed as such in the report) or carry a `TODO(pqc)` marker. Kept fallbacks stay here, so the quantum-vulnerable count may not fall. Xbomly doesn't check the markers: confirm each one yourself with a search for `TODO(pqc)`.

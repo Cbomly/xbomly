@@ -2,16 +2,16 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:1351ccf2-eac9-4095-bc0e-e21f58492467",
+  "serialNumber": "urn:uuid:ca0526ca-809e-44dd-baaa-70a3d49261c7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-10T05:02:29Z",
+    "timestamp": "2026-12-16T17:46:21Z",
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "xbomly",
-          "version": "1.2.0",
+          "version": "1.6.0",
           "externalReferences": [
             {
               "type": "website",
@@ -30,7 +30,29 @@
       "bom-ref": "af63bd4c8601b7f1",
       "type": "file",
       "name": "northwind-pay"
-    }
+    },
+    "properties": [
+      {
+        "name": "xbomly:profile",
+        "value": "internal"
+      },
+      {
+        "name": "xbomly:coverage-of",
+        "value": "scanned inputs"
+      },
+      {
+        "name": "xbomly:files-read",
+        "value": "15"
+      },
+      {
+        "name": "xbomly:files-not-read",
+        "value": "1"
+      },
+      {
+        "name": "xbomly:population",
+        "value": "No declared scope: the completeness of the population cannot be established. These results cover only the inputs listed under examined, not the organisation's whole environment. Declare the expected components in xbomly-scope.toml."
+      }
+    ]
   },
   "components": [
     {
@@ -72,6 +94,10 @@
         {
           "name": "xbomly:crypto-vendor",
           "value": "Python Cryptographic Authority"
+        },
+        {
+          "name": "xbomly:pqc-capable-version",
+          "value": "false"
         },
         {
           "name": "xbomly:imported-by-code",
@@ -231,6 +257,10 @@
         {
           "name": "xbomly:classical-status",
           "value": "acceptable"
+        },
+        {
+          "name": "xbomly:classification",
+          "value": "2"
         }
       ]
     },
@@ -275,6 +305,10 @@
         {
           "name": "xbomly:classical-status",
           "value": "acceptable"
+        },
+        {
+          "name": "xbomly:classification",
+          "value": "2"
         }
       ]
     },
@@ -327,6 +361,10 @@
         {
           "name": "xbomly:classical-status",
           "value": "broken"
+        },
+        {
+          "name": "xbomly:classification",
+          "value": "2"
         }
       ]
     },
@@ -375,7 +413,11 @@
         },
         {
           "name": "xbomly:classical-status",
-          "value": "acceptable"
+          "value": "broken"
+        },
+        {
+          "name": "xbomly:classification",
+          "value": "2"
         }
       ]
     },
@@ -428,6 +470,10 @@
         {
           "name": "xbomly:classical-status",
           "value": "acceptable"
+        },
+        {
+          "name": "xbomly:classification",
+          "value": "2"
         }
       ]
     },
@@ -497,6 +543,10 @@
         {
           "name": "xbomly:classical-status",
           "value": "acceptable"
+        },
+        {
+          "name": "xbomly:classification",
+          "value": "2"
         }
       ]
     },
@@ -539,6 +589,10 @@
         {
           "name": "xbomly:classical-status",
           "value": "acceptable"
+        },
+        {
+          "name": "xbomly:classification",
+          "value": "2"
         }
       ]
     },
@@ -579,6 +633,10 @@
         {
           "name": "xbomly:classical-status",
           "value": "broken"
+        },
+        {
+          "name": "xbomly:classification",
+          "value": "2"
         }
       ]
     },
@@ -626,6 +684,10 @@
         {
           "name": "xbomly:classical-status",
           "value": "broken"
+        },
+        {
+          "name": "xbomly:classification",
+          "value": "2"
         }
       ]
     },
@@ -666,6 +728,10 @@
         {
           "name": "xbomly:classical-status",
           "value": "broken"
+        },
+        {
+          "name": "xbomly:classification",
+          "value": "2"
         }
       ]
     },
@@ -701,6 +767,10 @@
         {
           "name": "xbomly:classical-status",
           "value": "acceptable"
+        },
+        {
+          "name": "xbomly:classification",
+          "value": "2"
         }
       ]
     },
@@ -736,6 +806,10 @@
         {
           "name": "xbomly:classical-status",
           "value": "acceptable"
+        },
+        {
+          "name": "xbomly:classification",
+          "value": "2"
         }
       ]
     },
@@ -781,6 +855,10 @@
         {
           "name": "xbomly:classical-status",
           "value": "deprecated"
+        },
+        {
+          "name": "xbomly:classification",
+          "value": "2"
         }
       ]
     },
@@ -822,6 +900,10 @@
         {
           "name": "xbomly:classical-status",
           "value": "acceptable"
+        },
+        {
+          "name": "xbomly:classification",
+          "value": "2"
         }
       ]
     },
@@ -863,6 +945,10 @@
         {
           "name": "xbomly:classical-status",
           "value": "acceptable"
+        },
+        {
+          "name": "xbomly:classification",
+          "value": "2"
         }
       ]
     },
@@ -910,6 +996,10 @@
         {
           "name": "xbomly:classical-status",
           "value": "acceptable"
+        },
+        {
+          "name": "xbomly:classification",
+          "value": "2"
         }
       ]
     },
@@ -952,6 +1042,10 @@
         {
           "name": "xbomly:classical-status",
           "value": "acceptable"
+        },
+        {
+          "name": "xbomly:classification",
+          "value": "2"
         }
       ]
     },
@@ -995,6 +1089,10 @@
         {
           "name": "xbomly:classical-status",
           "value": "acceptable"
+        },
+        {
+          "name": "xbomly:classification",
+          "value": "2"
         }
       ]
     },
@@ -1036,6 +1134,10 @@
         {
           "name": "xbomly:classical-status",
           "value": "acceptable"
+        },
+        {
+          "name": "xbomly:classification",
+          "value": "2"
         }
       ]
     },
@@ -1078,6 +1180,10 @@
         {
           "name": "xbomly:classical-status",
           "value": "acceptable"
+        },
+        {
+          "name": "xbomly:classification",
+          "value": "2"
         }
       ]
     },
@@ -1122,6 +1228,10 @@
         {
           "name": "xbomly:classical-status",
           "value": "acceptable"
+        },
+        {
+          "name": "xbomly:classification",
+          "value": "2"
         }
       ]
     },
@@ -1162,6 +1272,10 @@
         {
           "name": "xbomly:classical-status",
           "value": "acceptable"
+        },
+        {
+          "name": "xbomly:classification",
+          "value": "2"
         }
       ]
     },
@@ -1205,6 +1319,10 @@
         {
           "name": "xbomly:classical-status",
           "value": "acceptable"
+        },
+        {
+          "name": "xbomly:classification",
+          "value": "2"
         }
       ]
     },
@@ -1248,6 +1366,10 @@
         {
           "name": "xbomly:classical-status",
           "value": "acceptable"
+        },
+        {
+          "name": "xbomly:classification",
+          "value": "2"
         }
       ]
     },
@@ -1288,6 +1410,10 @@
         {
           "name": "xbomly:classical-status",
           "value": "acceptable"
+        },
+        {
+          "name": "xbomly:classification",
+          "value": "2"
         }
       ]
     },
@@ -1330,6 +1456,10 @@
         {
           "name": "xbomly:classical-status",
           "value": "acceptable"
+        },
+        {
+          "name": "xbomly:classification",
+          "value": "2"
         }
       ]
     },
