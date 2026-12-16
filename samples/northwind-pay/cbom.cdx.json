@@ -2,16 +2,16 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:ca0526ca-809e-44dd-baaa-70a3d49261c7",
+  "serialNumber": "urn:uuid:ed8e2e38-0ac9-4bef-8f4d-47caa830f2be",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T17:46:21Z",
+    "timestamp": "2026-12-16T18:42:35Z",
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "xbomly",
-          "version": "1.6.0",
+          "version": "1.7.0",
           "externalReferences": [
             {
               "type": "website",
@@ -260,7 +260,7 @@
         },
         {
           "name": "xbomly:classification",
-          "value": "2"
+          "value": "3"
         }
       ]
     },
@@ -308,7 +308,7 @@
         },
         {
           "name": "xbomly:classification",
-          "value": "2"
+          "value": "3"
         }
       ]
     },
@@ -364,7 +364,7 @@
         },
         {
           "name": "xbomly:classification",
-          "value": "2"
+          "value": "3"
         }
       ]
     },
@@ -417,7 +417,7 @@
         },
         {
           "name": "xbomly:classification",
-          "value": "2"
+          "value": "3"
         }
       ]
     },
@@ -473,7 +473,7 @@
         },
         {
           "name": "xbomly:classification",
-          "value": "2"
+          "value": "3"
         }
       ]
     },
@@ -546,7 +546,7 @@
         },
         {
           "name": "xbomly:classification",
-          "value": "2"
+          "value": "3"
         }
       ]
     },
@@ -592,7 +592,7 @@
         },
         {
           "name": "xbomly:classification",
-          "value": "2"
+          "value": "3"
         }
       ]
     },
@@ -636,7 +636,7 @@
         },
         {
           "name": "xbomly:classification",
-          "value": "2"
+          "value": "3"
         }
       ]
     },
@@ -687,7 +687,7 @@
         },
         {
           "name": "xbomly:classification",
-          "value": "2"
+          "value": "3"
         }
       ]
     },
@@ -731,7 +731,7 @@
         },
         {
           "name": "xbomly:classification",
-          "value": "2"
+          "value": "3"
         }
       ]
     },
@@ -770,7 +770,7 @@
         },
         {
           "name": "xbomly:classification",
-          "value": "2"
+          "value": "3"
         }
       ]
     },
@@ -809,7 +809,7 @@
         },
         {
           "name": "xbomly:classification",
-          "value": "2"
+          "value": "3"
         }
       ]
     },
@@ -858,7 +858,7 @@
         },
         {
           "name": "xbomly:classification",
-          "value": "2"
+          "value": "3"
         }
       ]
     },
@@ -903,7 +903,7 @@
         },
         {
           "name": "xbomly:classification",
-          "value": "2"
+          "value": "3"
         }
       ]
     },
@@ -948,7 +948,7 @@
         },
         {
           "name": "xbomly:classification",
-          "value": "2"
+          "value": "3"
         }
       ]
     },
@@ -999,7 +999,7 @@
         },
         {
           "name": "xbomly:classification",
-          "value": "2"
+          "value": "3"
         }
       ]
     },
@@ -1045,7 +1045,7 @@
         },
         {
           "name": "xbomly:classification",
-          "value": "2"
+          "value": "3"
         }
       ]
     },
@@ -1092,7 +1092,7 @@
         },
         {
           "name": "xbomly:classification",
-          "value": "2"
+          "value": "3"
         }
       ]
     },
@@ -1137,7 +1137,7 @@
         },
         {
           "name": "xbomly:classification",
-          "value": "2"
+          "value": "3"
         }
       ]
     },
@@ -1183,7 +1183,7 @@
         },
         {
           "name": "xbomly:classification",
-          "value": "2"
+          "value": "3"
         }
       ]
     },
@@ -1231,7 +1231,7 @@
         },
         {
           "name": "xbomly:classification",
-          "value": "2"
+          "value": "3"
         }
       ]
     },
@@ -1275,7 +1275,7 @@
         },
         {
           "name": "xbomly:classification",
-          "value": "2"
+          "value": "3"
         }
       ]
     },
@@ -1322,7 +1322,7 @@
         },
         {
           "name": "xbomly:classification",
-          "value": "2"
+          "value": "3"
         }
       ]
     },
@@ -1369,7 +1369,7 @@
         },
         {
           "name": "xbomly:classification",
-          "value": "2"
+          "value": "3"
         }
       ]
     },
@@ -1413,7 +1413,7 @@
         },
         {
           "name": "xbomly:classification",
-          "value": "2"
+          "value": "3"
         }
       ]
     },
@@ -1459,7 +1459,7 @@
         },
         {
           "name": "xbomly:classification",
-          "value": "2"
+          "value": "3"
         }
       ]
     },
