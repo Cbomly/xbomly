@@ -3,7 +3,7 @@
     "xbomly": {
       "type": "stdio",
       "command": "uvx",
-      "args": ["--from", "xbomly==1.7.0", "xbomly", "mcp"]
+      "args": ["--from", "xbomly==1.8.0", "xbomly", "mcp"]
     }
   }
 }

@@ -2,16 +2,16 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:e0900889-b70d-4a96-ab70-16302cbc5ca1",
+  "serialNumber": "urn:uuid:d0371006-4fd4-47ad-975d-8cc6db12c385",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T18:42:38Z",
+    "timestamp": "2026-12-17T06:37:35Z",
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "xbomly",
-          "version": "1.7.0",
+          "version": "1.8.0",
           "externalReferences": [
             {
               "type": "website",
