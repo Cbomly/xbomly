@@ -2,16 +2,16 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:73df7cdd-058f-4d61-b6fd-9658f8747ba7",
+  "serialNumber": "urn:uuid:da81f914-4553-4171-9c7a-9a8ee0993263",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-17T06:37:31Z",
+    "timestamp": "2026-12-19T08:55:20Z",
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "xbomly",
-          "version": "1.8.0"
+          "version": "1.9.0"
         },
         {
           "type": "application",
@@ -27,11 +27,11 @@
       },
       {
         "name": "xbomly:files-read",
-        "value": "15"
+        "value": "16"
       },
       {
         "name": "xbomly:files-not-read",
-        "value": "1"
+        "value": "0"
       },
       {
         "name": "xbomly:population",

@@ -151,7 +151,7 @@ xbomly scan <in-scope path> -o "$EVIDENCE/after" --no-sbom [same -r and --exclud
 xbomly diff "$EVIDENCE/before" "$EVIDENCE/after" -o "$EVIDENCE" --fail-on-new quantum-vulnerable
 ```
 
-`--fail-on-new quantum-vulnerable` fails on anything new that is broken **or** quantum-vulnerable. That matches the rule in step 4: nothing new may be classical. Crypto that only moved to another file (for example into the crypto module) is listed under **Moved** and doesn't count as new. Read the diff:
+`--fail-on-new quantum-vulnerable` fails on anything new that is broken **or** quantum-vulnerable. That matches the rule in step 4: nothing new may be classical. Crypto that only moved to another file (for example into the crypto module) is listed under **Moved** and doesn't count as new. Exit code 3 means **Review required**: Xbomly could not settle a match or a status, so show those places to the person and don't call the change done until they decide. Read the diff:
 
 - **No longer detected**: the at-risk places you meant to change. Line numbers are from before the change. Each must be "no longer detected" (its file was read again); "unable to verify" means the after scan did not read that file, so check it by hand. This is not proof of a fix on its own: the report says what changed in the code and how it was validated.
 - **Added**: only quantum-safe items, such as Hybrid X25519MLKEM768 or ML-DSA. If anything else is here, undo it or justify it in the report. Line numbers are from after the change.
