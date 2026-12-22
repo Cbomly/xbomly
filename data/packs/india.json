@@ -16,7 +16,7 @@
       "url": "https://fsd.delhi.gov.in/sites/default/files/FS/circulars-orders/6technicalguidelines_on_bom.pdf",
       "status": "guidelines. Organisations, particularly in the public sector, government and essential services, are encouraged to make SBOM a mandatory practice and to include SBOM requirements in all software procurement (Executive Summary; section 2.1). Lists 21 minimum SBOM fields (section 4.2) and minimum CBOM fields (section 8.3); formats SPDX or CycloneDX.",
       "deadline": "No fixed date, applies now",
-      "verified": "2026-11-30"
+      "verified": "2026-12-20"
     },
     "sebi-cscrf": {
       "title": "Cybersecurity and Cyber Resilience Framework (CSCRF) for SEBI Regulated Entities, circular SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2024/113",
@@ -25,7 +25,7 @@
       "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2024/1724326790365.pdf",
       "status": "binding on regulated entities (issued under section 11(1) of the SEBI Act). \"SBOM shall be obtained for all new software procurements of core and critical activities\" (GV.SC standard 5). Compliance from 2025-01-01 or 2025-04-01 depending on the entity.",
       "deadline": "No fixed date, applies now (since 2025)",
-      "verified": "2026-11-30"
+      "verified": "2026-12-20"
     },
     "dst-pqc-roadmap": {
       "title": "Implementation of Quantum Safe Ecosystem in India: Report of the Task Force",
@@ -34,7 +34,7 @@
       "url": "https://dst.gov.in/sites/default/files/Report_TaskForce_PQMigration_4Feb26%20%28v1%29.pdf",
       "status": "not a regulatory mandate; regulators set sector timelines and buyers apply it through procurement. Milestones (section 7): foundations by 2027 (critical information infrastructure) and 2028 (enterprises); high-priority systems by 2028 and 2030; full PQC adoption by 2029 and 2033. CBOM submissions from vendors from FY 2027-28.",
       "deadline": "CBOM from vendors from FY 2027-28; full PQC by 2029 (critical infrastructure) and 2033 (enterprises)",
-      "verified": "2026-11-30"
+      "verified": "2026-12-20"
     },
     "dpdp-rules-2025": {
       "title": "Digital Personal Data Protection Rules, 2025, rule 6 (reasonable security safeguards, under section 8(5) of the DPDP Act, 2023)",
@@ -52,16 +52,16 @@
       "url": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf",
       "status": "binding on service providers, intermediaries, data centres, body corporates and government organisations. (i) connect to the NTP servers of NIC or NPL \"or with NTP servers traceable to these NTP servers\"; (ii) report incidents \"within 6 hours\"; (iv) \"enable logs of all their ICT systems and maintain them securely for a rolling period of 180 days\" within Indian jurisdiction. CERT-In's FAQ (May 2022, Q35) says logs may also be stored outside India if they can be produced to CERT-In in reasonable time.",
       "deadline": "No fixed date, applies now (since June 2022)",
-      "verified": "2026-12-03"
+      "verified": "2026-12-20"
     },
     "certin-ciad-2026-0063": {
       "title": "Advancing Cryptographic Security in the Era of Artificial Intelligence (AI) and Quantum Computing, CIAD-2026-0063",
       "issuer": "CERT-In",
       "date": "2026-12-04",
       "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0063",
-      "status": "advisory, severity Critical, aimed at organisations, \"particularly those operating Critical Information Infrastructure (CII)\", website operators, hosting providers and CAs. Treats RSA, Diffie-Hellman and ECC as quantum-vulnerable. Names ML-KEM-1024 for VPN, remote access, service-to-service mTLS and partner links; X25519MLKEM768 for browser-facing sites and APIs; ML-DSA-87 for new internal roots and CAs, document signing and identity tokens; LMS (SHA-256/192 preferred) or XMSS for firmware and code signing; AES-256; SHA-384 or SHA-512. Says to \"Migrate website and server keys away from ECDSA P-256\" and to \"Formulate time-bound migration strategies\". No calendar dates.",
+      "status": "advisory, severity Critical, aimed at organisations, \"particularly those operating Critical Information Infrastructure (CII)\", website operators, hosting providers and CAs. Treats RSA, Diffie-Hellman and ECC as quantum-vulnerable. Names ML-KEM-1024 for VPN, remote access, service-to-service mTLS and partner links; X25519MLKEM768 for browser-facing sites and APIs; ML-DSA-87 for new internal roots and CAs, document signing and identity tokens; LMS (SHA-256/192 preferred) or XMSS for firmware and code signing; AES-256; SHA-384 or SHA-512. Says to \"Migrate ECDSA P-256 website and server keys to ECDSA P-384 or higher\" and to \"Formulate time-bound migration strategies\". No calendar dates.",
       "deadline": "No fixed date (phased: immediate, near, mid and long term)",
-      "verified": "2026-12-07"
+      "verified": "2026-12-20"
     }
   },
   "rules": [

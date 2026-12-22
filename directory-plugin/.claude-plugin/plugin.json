@@ -2,7 +2,7 @@
   "name": "xbomly",
   "displayName": "Xbomly post-quantum migration",
   "icon": "./.claude-plugin/icon.png",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "description": "Migrate code to post-quantum cryptography and prove it: the coding agent changes the code, Xbomly checks the work with before/after scans, a CBOM diff and live TLS checks.",
   "author": {
     "name": "Xbomly",

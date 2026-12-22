@@ -9,7 +9,7 @@
     "url": "https://www.cyber.gov.au/business-government/secure-design/planning-for-post-quantum-cryptography",
     "status": "guidance backed by the ISM. Refined plan by end of 2026; transition started (critical systems first) by end of 2028; transition complete and traditional asymmetric crypto no longer used by end of 2030. Recommends a CBOM for the inventory.",
     "deadline": "Plan by end of 2026; start by end of 2028 (critical systems first); complete by end of 2030",
-    "verified": "2026-11-30"
+    "verified": "2026-12-20"
   },
   {
     "pack": "au",
@@ -32,7 +32,7 @@
     "url": "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001",
     "status": "recommended roadmap: plans by April 2026, high-priority systems by end of 2031, the rest by end of 2035",
     "deadline": "Plans by April 2026; high-priority systems by end of 2031; the rest by end of 2035",
-    "verified": "2026-11-30"
+    "verified": "2026-12-20"
   },
   {
     "pack": "ca",
@@ -44,7 +44,7 @@
     "url": "https://www.canada.ca/en/government/system/digital-government/policies-standards/spin/migrating-government-canada-post-quantum-cryptography.html",
     "status": "expected of departments. Contracts with a digital component signed after 2026-04-01 include PQC, CMVP and crypto-agility clauses; crypto inventory recorded by 2028-04-01; transition starts 2028-04-01; high-priority systems by end of 2031; the rest by end of 2035.",
     "deadline": "Contracts from 2026-04-01; inventory by 2028-04-01; high-priority by end of 2031; the rest by end of 2035",
-    "verified": "2026-11-30"
+    "verified": "2026-12-20"
   },
   {
     "pack": "ca",
@@ -56,7 +56,7 @@
     "url": "https://www.osfi-bsif.gc.ca/en/risks/technology-cyber-risk-management/technology-risk-bulletin/quantum-readiness-phases-timelines",
     "status": "supervisory bulletin (best practice): keep a central inventory of cryptographic assets including third-party dependencies; quantum readiness across all systems by 2035",
     "deadline": "Quantum-ready across all systems by 2035",
-    "verified": "2026-11-30"
+    "verified": "2026-12-20"
   },
   {
     "pack": "eu",
@@ -68,7 +68,7 @@
     "url": "https://digital-strategy.ec.europa.eu/en/policies/cra-summary",
     "status": "law. In force 2024-12-10; conformity assessment bodies (Chapter IV) from 2026-06-11; reporting (Article 14) from 2026-09-11; main provisions from 2027-12-11. Recital 77: manufacturers document components \"including by drawing up an SBOM\" and \"should not be obliged to make the SBOM public\"; recital 22: market surveillance authorities can request it. Full text: https://eur-lex.europa.eu/eli/reg/2024/2847/oj",
     "deadline": "Reporting from 2026-09-11; main provisions from 2027-12-11",
-    "verified": "2026-11-30"
+    "verified": "2026-12-20"
   },
   {
     "pack": "eu",
@@ -104,7 +104,7 @@
     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1774",
     "status": "law for EU financial entities; DORA applies from 2025-01-17. Art 6(4): \"updating or changing, where necessary, the cryptographic technology on the basis of developments in cryptanalysis\". Art 7(4): \"a register for all certificates and certificate-storing devices\".",
     "deadline": "No fixed date, applies now (since 2025-01-17)",
-    "verified": "2026-11-30"
+    "verified": "2026-12-20"
   },
   {
     "pack": "india",
@@ -116,7 +116,7 @@
     "url": "https://fsd.delhi.gov.in/sites/default/files/FS/circulars-orders/6technicalguidelines_on_bom.pdf",
     "status": "guidelines. Organisations, particularly in the public sector, government and essential services, are encouraged to make SBOM a mandatory practice and to include SBOM requirements in all software procurement (Executive Summary; section 2.1). Lists 21 minimum SBOM fields (section 4.2) and minimum CBOM fields (section 8.3); formats SPDX or CycloneDX.",
     "deadline": "No fixed date, applies now",
-    "verified": "2026-11-30"
+    "verified": "2026-12-20"
   },
   {
     "pack": "india",
@@ -128,7 +128,7 @@
     "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2024/1724326790365.pdf",
     "status": "binding on regulated entities (issued under section 11(1) of the SEBI Act). \"SBOM shall be obtained for all new software procurements of core and critical activities\" (GV.SC standard 5). Compliance from 2025-01-01 or 2025-04-01 depending on the entity.",
     "deadline": "No fixed date, applies now (since 2025)",
-    "verified": "2026-11-30"
+    "verified": "2026-12-20"
   },
   {
     "pack": "india",
@@ -140,7 +140,7 @@
     "url": "https://dst.gov.in/sites/default/files/Report_TaskForce_PQMigration_4Feb26%20%28v1%29.pdf",
     "status": "not a regulatory mandate; regulators set sector timelines and buyers apply it through procurement. Milestones (section 7): foundations by 2027 (critical information infrastructure) and 2028 (enterprises); high-priority systems by 2028 and 2030; full PQC adoption by 2029 and 2033. CBOM submissions from vendors from FY 2027-28.",
     "deadline": "CBOM from vendors from FY 2027-28; full PQC by 2029 (critical infrastructure) and 2033 (enterprises)",
-    "verified": "2026-11-30"
+    "verified": "2026-12-20"
   },
   {
     "pack": "india",
@@ -164,7 +164,7 @@
     "url": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf",
     "status": "binding on service providers, intermediaries, data centres, body corporates and government organisations. (i) connect to the NTP servers of NIC or NPL \"or with NTP servers traceable to these NTP servers\"; (ii) report incidents \"within 6 hours\"; (iv) \"enable logs of all their ICT systems and maintain them securely for a rolling period of 180 days\" within Indian jurisdiction. CERT-In's FAQ (May 2022, Q35) says logs may also be stored outside India if they can be produced to CERT-In in reasonable time.",
     "deadline": "No fixed date, applies now (since June 2022)",
-    "verified": "2026-12-03"
+    "verified": "2026-12-20"
   },
   {
     "pack": "india",
@@ -174,9 +174,9 @@
     "issuer": "CERT-In",
     "date": "2026-12-04",
     "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0063",
-    "status": "advisory, severity Critical, aimed at organisations, \"particularly those operating Critical Information Infrastructure (CII)\", website operators, hosting providers and CAs. Treats RSA, Diffie-Hellman and ECC as quantum-vulnerable. Names ML-KEM-1024 for VPN, remote access, service-to-service mTLS and partner links; X25519MLKEM768 for browser-facing sites and APIs; ML-DSA-87 for new internal roots and CAs, document signing and identity tokens; LMS (SHA-256/192 preferred) or XMSS for firmware and code signing; AES-256; SHA-384 or SHA-512. Says to \"Migrate website and server keys away from ECDSA P-256\" and to \"Formulate time-bound migration strategies\". No calendar dates.",
+    "status": "advisory, severity Critical, aimed at organisations, \"particularly those operating Critical Information Infrastructure (CII)\", website operators, hosting providers and CAs. Treats RSA, Diffie-Hellman and ECC as quantum-vulnerable. Names ML-KEM-1024 for VPN, remote access, service-to-service mTLS and partner links; X25519MLKEM768 for browser-facing sites and APIs; ML-DSA-87 for new internal roots and CAs, document signing and identity tokens; LMS (SHA-256/192 preferred) or XMSS for firmware and code signing; AES-256; SHA-384 or SHA-512. Says to \"Migrate ECDSA P-256 website and server keys to ECDSA P-384 or higher\" and to \"Formulate time-bound migration strategies\". No calendar dates.",
     "deadline": "No fixed date (phased: immediate, near, mid and long term)",
-    "verified": "2026-12-07"
+    "verified": "2026-12-20"
   },
   {
     "pack": "jp",
@@ -188,7 +188,7 @@
     "url": "https://www.cas.go.jp/jp/seisaku/pqc/dai2/shiryo1.pdf",
     "status": "government policy target: \"in principle, migrate to PQC by around 2035\" (section 4(1)); ministries draw up a roadmap in FY2026; agencies should consider building a crypto inventory (section 5).",
     "deadline": "Migrate by around 2035",
-    "verified": "2026-11-30"
+    "verified": "2026-12-20"
   },
   {
     "pack": "jp",
@@ -200,7 +200,7 @@
     "url": "https://www.fsa.go.jp/singi/pqc/houkokusyo.pdf",
     "status": "study group report: high-priority systems able to use PQC by the mid-2030s; inventory crypto use regularly",
     "deadline": "High-priority systems by the mid-2030s",
-    "verified": "2026-11-30"
+    "verified": "2026-12-20"
   },
   {
     "pack": "pci-dss",
@@ -236,7 +236,7 @@
     "url": "https://www.mas.gov.sg/-/media/mas-media-library/regulation/circulars/trpd/mas-quantum-advisory/mas-quantum-advisory.pdf",
     "status": "advisory to all financial institutions: maintain an inventory of cryptographic solutions (algorithm, key length, owner, system), and work with IT vendors, \"requesting that vendors provide quantum-resistant solutions when they become commercially available\"",
     "deadline": "No fixed date, applies now",
-    "verified": "2026-11-30"
+    "verified": "2026-12-20"
   },
   {
     "pack": "sg",
@@ -248,7 +248,7 @@
     "url": "https://www.mas.gov.sg/-/media/mas-media-library/publications/consultations/trpd/2026/p019-2026-november-2026-consultation-paper-on-quantumsafe-migration-guidance-and-timelines-for-the-f.pdf",
     "status": "PROPOSED supervisory expectations, not legally binding. Plan by 2027-12-31; critical systems by 2030-12-31; all systems by 2034-12-31. CII owners and D-SIBs submit plans by 2027-06-30 and migrate CII by 2029-12-31. New systems must support quantum-safe algorithms or be upgradable.",
     "deadline": "Proposed: plan by 2027-12-31; critical systems by 2030-12-31; all by 2034-12-31",
-    "verified": "2026-11-30"
+    "verified": "2026-12-20"
   },
   {
     "pack": "uk",
@@ -260,7 +260,7 @@
     "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
     "status": "guidance. 2028: finish discovery and assessment, make an initial plan and tell suppliers what you need; 2031: finish highest-priority migrations; 2035: complete migration.",
     "deadline": "Plan by 2028; priority migrations by 2031; complete by 2035",
-    "verified": "2026-11-30"
+    "verified": "2026-12-20"
   },
   {
     "pack": "us-cnsa2",
@@ -272,7 +272,7 @@
     "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF",
     "status": "mandatory for national security systems. Algorithms: ML-KEM-1024, ML-DSA-87, LMS or XMSS, AES-256, SHA-384 or SHA-512; SLH-DSA \"is not approved for any use in NSS\". \"CNSSP 15 states that by January 1, 2027, all new acquisitions for NSS will be required to be CNSA 2.0 compliant\"; equipment that cannot support CNSA 2.0 phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31; all NSS quantum-resistant by 2035.",
     "deadline": "New acquisitions from 2027-01-01; phase-out by 2030-12-31; mandated by 2031-12-31",
-    "verified": "2026-11-30"
+    "verified": "2026-12-20"
   },
   {
     "pack": "us-cnsa2",
@@ -284,7 +284,7 @@
     "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
     "status": "advice to National Security Systems owners, operators and vendors to \"immediately accelerate\" the move to post-quantum cryptography, after frontier AI companies disclosed discoveries that affect the security of some cryptography in use. Asks for an inventory of cryptographic dependencies (public-key algorithms, signatures, firmware validation), quantum-resistant firmware signatures and roots of trust, and CNSA 2.0 in acquisitions. No new dates or algorithm changes to CNSA 2.0.",
     "deadline": "No new dates; CNSA 2.0 dates unchanged",
-    "verified": "2026-12-07"
+    "verified": "2026-12-20"
   },
   {
     "pack": "us-fda",
@@ -308,7 +308,7 @@
     "url": "https://www.fda.gov/media/119933/download",
     "status": "final guidance (supersedes the 2025-06-27 version). SBOM in machine-readable format, with each component's level of support, end-of-support date and known vulnerabilities.",
     "deadline": "No fixed date, applies now (each premarket submission)",
-    "verified": "2026-11-30"
+    "verified": "2026-12-20"
   },
   {
     "pack": "us-fda",
@@ -320,7 +320,7 @@
     "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
     "status": "guidance: quantum-vulnerable public-key algorithms deprecated after 2030, disallowed after 2035",
     "deadline": "Deprecated after 2030, disallowed after 2035",
-    "verified": "2026-11-30"
+    "verified": "2026-12-20"
   },
   {
     "pack": "us",
@@ -332,7 +332,7 @@
     "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
     "status": "guidance. Every quantum-vulnerable signature (RSA, ECDSA, EdDSA) and key-establishment (DH, ECDH, MQV, RSA) row in tables 2 and 4 reads \"Deprecated after 2030\" and \"Disallowed after 2035\".",
     "deadline": "Deprecated after 2030, disallowed after 2035",
-    "verified": "2026-11-30"
+    "verified": "2026-12-20"
   },
   {
     "pack": "us",
@@ -344,7 +344,7 @@
     "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf",
     "status": "binding on federal agencies. Sec. 4(b): high value assets and high impact systems (not national security systems) move to PQC key establishment by 2030-12-31 and PQC signatures by 2031-12-31. Sec. 5(d): CISA and NIST issue guidance on minimum elements for a cryptographic bill of materials within 270 days. Sec. 6(c): FAR Council proposes a rule that contractors comply with NIST FIPS, including PQC algorithms, by 2030-12-31.",
     "deadline": "Key exchange by 2030-12-31; signatures by 2031-12-31",
-    "verified": "2026-11-30"
+    "verified": "2026-12-20"
   },
   {
     "pack": "us",
@@ -356,7 +356,7 @@
     "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf",
     "status": "binding on federal agencies. Agencies keep a central CBOM, migrate by 2030-12-31 (key establishment for high-impact systems 2028-2030, signatures 2031, the rest 2035), reference CISA's PQC product categories when buying, include PQC-readiness and crypto agility in vendor requirements, and support TLS 1.3 by 2030-01-02.",
     "deadline": "Migrate by 2030-12-31 (signatures 2031, the rest 2035)",
-    "verified": "2026-11-30"
+    "verified": "2026-12-20"
   },
   {
     "pack": "us",
@@ -366,8 +366,8 @@
     "issuer": "CISA, NSA, FBI and international partners",
     "date": "2026-07-29",
     "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/422a7eb",
-    "status": "joint guidance replacing NTIA's 2021 minimum elements. Data fields (2025 draft) include SBOM author, software producer, component name, version, software identifiers, hash, licence, dependency relationship, tool name, timestamp and generation context.",
+    "status": "joint guidance that builds on NTIA's 2021 minimum elements. Data fields (2025 draft) include SBOM author, software producer, component name, version, software identifiers, hash, licence, dependency relationship, tool name, timestamp and generation context.",
     "deadline": "No fixed date, applies now",
-    "verified": "2026-11-30"
+    "verified": "2026-12-20"
   }
 ]

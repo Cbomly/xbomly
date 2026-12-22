@@ -16,7 +16,7 @@
       "url": "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001",
       "status": "recommended roadmap: plans by April 2026, high-priority systems by end of 2031, the rest by end of 2035",
       "deadline": "Plans by April 2026; high-priority systems by end of 2031; the rest by end of 2035",
-      "verified": "2026-11-30"
+      "verified": "2026-12-20"
     },
     "tbs-spin-pqc": {
       "title": "Migrating the Government of Canada to Post-Quantum Cryptography: Security Policy Implementation Notice (SPIN)",
@@ -25,7 +25,7 @@
       "url": "https://www.canada.ca/en/government/system/digital-government/policies-standards/spin/migrating-government-canada-post-quantum-cryptography.html",
       "status": "expected of departments. Contracts with a digital component signed after 2026-04-01 include PQC, CMVP and crypto-agility clauses; crypto inventory recorded by 2028-04-01; transition starts 2028-04-01; high-priority systems by end of 2031; the rest by end of 2035.",
       "deadline": "Contracts from 2026-04-01; inventory by 2028-04-01; high-priority by end of 2031; the rest by end of 2035",
-      "verified": "2026-11-30"
+      "verified": "2026-12-20"
     },
     "osfi-quantum": {
       "title": "Quantum readiness: phases and timelines (technology risk bulletin)",
@@ -34,7 +34,7 @@
       "url": "https://www.osfi-bsif.gc.ca/en/risks/technology-cyber-risk-management/technology-risk-bulletin/quantum-readiness-phases-timelines",
       "status": "supervisory bulletin (best practice): keep a central inventory of cryptographic assets including third-party dependencies; quantum readiness across all systems by 2035",
       "deadline": "Quantum-ready across all systems by 2035",
-      "verified": "2026-11-30"
+      "verified": "2026-12-20"
     }
   },
   "rules": [

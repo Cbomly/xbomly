@@ -82,7 +82,7 @@ pre-commit (runs before each push, or with `pre-commit run xbomly --hook-stage m
 ```yaml
 repos:
   - repo: https://github.com/Cbomly/xbomly
-    rev: v1.9.0
+    rev: v1.9.1
     hooks:
       - id: xbomly
         args: [--fail-on, high, -r, pci-dss]

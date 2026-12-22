@@ -16,7 +16,7 @@
       "url": "https://www.cas.go.jp/jp/seisaku/pqc/dai2/shiryo1.pdf",
       "status": "government policy target: \"in principle, migrate to PQC by around 2035\" (section 4(1)); ministries draw up a roadmap in FY2026; agencies should consider building a crypto inventory (section 5).",
       "deadline": "Migrate by around 2035",
-      "verified": "2026-11-30"
+      "verified": "2026-12-20"
     },
     "fsa-pqc-report": {
       "title": "Report of the study group on deposit-taking financial institutions' response to post-quantum cryptography",
@@ -25,7 +25,7 @@
       "url": "https://www.fsa.go.jp/singi/pqc/houkokusyo.pdf",
       "status": "study group report: high-priority systems able to use PQC by the mid-2030s; inventory crypto use regularly",
       "deadline": "High-priority systems by the mid-2030s",
-      "verified": "2026-11-30"
+      "verified": "2026-12-20"
     }
   },
   "rules": [

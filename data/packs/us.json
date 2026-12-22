@@ -16,7 +16,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
       "status": "guidance. Every quantum-vulnerable signature (RSA, ECDSA, EdDSA) and key-establishment (DH, ECDH, MQV, RSA) row in tables 2 and 4 reads \"Deprecated after 2030\" and \"Disallowed after 2035\".",
       "deadline": "Deprecated after 2030, disallowed after 2035",
-      "verified": "2026-11-30"
+      "verified": "2026-12-20"
     },
     "eo-14412": {
       "title": "Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks",
@@ -25,7 +25,7 @@
       "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf",
       "status": "binding on federal agencies. Sec. 4(b): high value assets and high impact systems (not national security systems) move to PQC key establishment by 2030-12-31 and PQC signatures by 2031-12-31. Sec. 5(d): CISA and NIST issue guidance on minimum elements for a cryptographic bill of materials within 270 days. Sec. 6(c): FAR Council proposes a rule that contractors comply with NIST FIPS, including PQC algorithms, by 2030-12-31.",
       "deadline": "Key exchange by 2030-12-31; signatures by 2031-12-31",
-      "verified": "2026-11-30"
+      "verified": "2026-12-20"
     },
     "omb-m-26-15": {
       "title": "OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography",
@@ -34,16 +34,16 @@
       "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf",
       "status": "binding on federal agencies. Agencies keep a central CBOM, migrate by 2030-12-31 (key establishment for high-impact systems 2028-2030, signatures 2031, the rest 2035), reference CISA's PQC product categories when buying, include PQC-readiness and crypto agility in vendor requirements, and support TLS 1.3 by 2030-01-02.",
       "deadline": "Migrate by 2030-12-31 (signatures 2031, the rest 2035)",
-      "verified": "2026-11-30"
+      "verified": "2026-12-20"
     },
     "cisa-sbom-2026": {
       "title": "2026 Minimum Elements for a Software Bill of Materials (SBOM)",
       "issuer": "CISA, NSA, FBI and international partners",
       "date": "2026-07-29",
       "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/422a7eb",
-      "status": "joint guidance replacing NTIA's 2021 minimum elements. Data fields (2025 draft) include SBOM author, software producer, component name, version, software identifiers, hash, licence, dependency relationship, tool name, timestamp and generation context.",
+      "status": "joint guidance that builds on NTIA's 2021 minimum elements. Data fields (2025 draft) include SBOM author, software producer, component name, version, software identifiers, hash, licence, dependency relationship, tool name, timestamp and generation context.",
       "deadline": "No fixed date, applies now",
-      "verified": "2026-11-30"
+      "verified": "2026-12-20"
     }
   },
   "rules": [

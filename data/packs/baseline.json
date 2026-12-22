@@ -12,14 +12,16 @@
       "issuer": "NIST",
       "date": "2024-08-13",
       "url": "https://csrc.nist.gov/pubs/fips/203/final",
-      "status": "standard"
+      "status": "standard",
+      "verified": "2026-12-20"
     },
     "nist-fips-204": {
       "title": "FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)",
       "issuer": "NIST",
       "date": "2024-08-13",
       "url": "https://csrc.nist.gov/pubs/fips/204/final",
-      "status": "standard"
+      "status": "standard",
+      "verified": "2026-12-20"
     },
     "nist-ir-8547": {
       "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards",
@@ -28,7 +30,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
       "status": "guidance: quantum-vulnerable public-key algorithms deprecated after 2030, disallowed after 2035",
       "deadline": "Deprecated after 2030, disallowed after 2035",
-      "verified": "2026-11-30"
+      "verified": "2026-12-20"
     },
     "g7-cwg-pqc": {
       "title": "G7 Cybersecurity Working Group Statement on preparing for a post-quantum cryptography migration",
@@ -36,35 +38,39 @@
       "date": "2026-05-29",
       "url": "https://www.cyber.gc.ca/en/news-events/g7-cybersecurity-working-group-statement-preparing-post-quantum-cryptography-migration",
       "status": "joint statement: \"The cryptographic inventory could be based on standard, machine-readable formats such as the Cryptographic Bill of Materials (CBOM).\"",
-      "verified": "2026-11-30"
+      "verified": "2026-12-20"
     },
     "nist-sp-800-52r2": {
       "title": "NIST SP 800-52 Rev. 2: Guidelines for the Selection, Configuration, and Use of TLS Implementations",
       "issuer": "NIST",
       "date": "2019-08",
       "url": "https://csrc.nist.gov/pubs/sp/800/52/r2/final",
-      "status": "guidance: TLS 1.2 minimum, TLS 1.3 supported, forward-secret AEAD suites preferred"
+      "status": "guidance: TLS 1.2 minimum, TLS 1.3 supported, forward-secret AEAD suites preferred",
+      "verified": "2026-12-20"
     },
     "nist-sp-800-38d": {
       "title": "NIST SP 800-38D: Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC",
       "issuer": "NIST",
       "date": "2007-11",
       "url": "https://csrc.nist.gov/pubs/sp/800/38/d/final",
-      "status": "standard: an IV must not repeat under the same key"
+      "status": "standard: an IV must not repeat under the same key",
+      "verified": "2026-12-20"
     },
     "nist-sp-800-132": {
       "title": "NIST SP 800-132: Recommendation for Password-Based Key Derivation",
       "issuer": "NIST",
       "date": "2010-12",
       "url": "https://csrc.nist.gov/pubs/sp/800/132/final",
-      "status": "standard: a random salt of at least 128 bits for each password"
+      "status": "standard: a random salt of at least 128 bits for each password",
+      "verified": "2026-12-20"
     },
     "nist-sp-800-90a": {
       "title": "NIST SP 800-90A Rev. 1: Recommendation for Random Number Generation Using Deterministic Random Bit Generators",
       "issuer": "NIST",
       "date": "2015-06",
       "url": "https://csrc.nist.gov/pubs/sp/800/90/a/r1/final",
-      "status": "standard: approved random bit generators for keys and other secrets"
+      "status": "standard: approved random bit generators for keys and other secrets",
+      "verified": "2026-12-20"
     },
     "roca-cve-2017-15361": {
       "title": "CVE-2017-15361: ROCA, RSA key generation in Infineon RSA library",
@@ -78,7 +84,8 @@
       "issuer": "Google Open Source Security Team (OSV.dev)",
       "date": "2026-12-09",
       "url": "https://osv.dev/",
-      "status": "public vulnerability database; Xbomly ships an offline copy for crypto libraries, refreshed each release"
+      "status": "public vulnerability database; Xbomly ships an offline copy for crypto libraries, refreshed each release",
+      "verified": "2026-12-20"
     },
     "aws-kms-decapsulate": {
       "title": "AWS KMS API Reference: Decapsulate",
@@ -86,7 +93,7 @@
       "date": "2026-12",
       "url": "https://docs.aws.amazon.com/kms/latest/APIReference/API_Decapsulate.html",
       "status": "vendor documentation: \"confirm the two parties derived the same shared secret before using it\"",
-      "verified": "2026-12-09"
+      "verified": "2026-12-20"
     },
     "aws-kms-pqtls": {
       "title": "AWS KMS Developer Guide: Using hybrid post-quantum TLS with AWS KMS",
@@ -94,7 +101,7 @@
       "date": "2026-12",
       "url": "https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html",
       "status": "vendor documentation: hybrid post-quantum TLS on all KMS endpoints, FIPS endpoints included",
-      "verified": "2026-12-09"
+      "verified": "2026-12-20"
     },
     "aws-kms-mlkem": {
       "title": "AWS Security Blog: Using ML-KEM keys in AWS KMS to replace RSA encryption",
@@ -102,7 +109,7 @@
       "date": "2026-12-07",
       "url": "https://aws.amazon.com/blogs/security/using-ml-kem-keys-in-aws-kms-to-replace-rsa-encryption/",
       "status": "vendor guidance: no automatic rotation for ML-KEM keys; re-encryption does not protect ciphertexts already recorded",
-      "verified": "2026-12-09"
+      "verified": "2026-12-20"
     },
     "ms-saf-pqc": {
       "title": "Microsoft Security Adoption Framework: Plan cryptographic agility and post-quantum readiness",

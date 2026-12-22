@@ -16,7 +16,7 @@
       "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF",
       "status": "mandatory for national security systems. Algorithms: ML-KEM-1024, ML-DSA-87, LMS or XMSS, AES-256, SHA-384 or SHA-512; SLH-DSA \"is not approved for any use in NSS\". \"CNSSP 15 states that by January 1, 2027, all new acquisitions for NSS will be required to be CNSA 2.0 compliant\"; equipment that cannot support CNSA 2.0 phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31; all NSS quantum-resistant by 2035.",
       "deadline": "New acquisitions from 2027-01-01; phase-out by 2030-12-31; mandated by 2031-12-31",
-      "verified": "2026-11-30"
+      "verified": "2026-12-20"
     },
     "nsa-2026-12-accelerate": {
       "title": "NSA advises immediate transition to post-quantum cryptography to protect nation",
@@ -25,7 +25,7 @@
       "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
       "status": "advice to National Security Systems owners, operators and vendors to \"immediately accelerate\" the move to post-quantum cryptography, after frontier AI companies disclosed discoveries that affect the security of some cryptography in use. Asks for an inventory of cryptographic dependencies (public-key algorithms, signatures, firmware validation), quantum-resistant firmware signatures and roots of trust, and CNSA 2.0 in acquisitions. No new dates or algorithm changes to CNSA 2.0.",
       "deadline": "No new dates; CNSA 2.0 dates unchanged",
-      "verified": "2026-12-07"
+      "verified": "2026-12-20"
     }
   },
   "rules": [
