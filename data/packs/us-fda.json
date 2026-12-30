@@ -13,10 +13,10 @@
       "title": "FD&C Act section 524B: Ensuring cybersecurity of devices (added by section 3305 of the Food and Drug Omnibus Reform Act of 2022)",
       "issuer": "US Congress",
       "date": "2022-12-29",
-      "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-27/html/2025-11669.htm",
-      "status": "statute, effective 2023-03-29 for premarket submissions for cyber devices: \"provide an SBOM, including commercial, open-source, and off-the-shelf software components\"",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title21/html/USCODE-2023-title21-chap9-subchapV-partA-sec360n-2.htm",
+      "status": "statute, effective 2023-03-29 for premarket submissions for cyber devices: \"provide to the Secretary a software bill of materials, including commercial, open-source, and off-the-shelf software components\" (21 U.S.C. 360n-2(b)(3))",
       "deadline": "No fixed date, applies now (since 2023-03-29)",
-      "verified": "2026-11-30"
+      "verified": "2026-12-27"
     },
     "fda-premarket-cyber": {
       "title": "Cybersecurity in Medical Devices: Quality Management System Considerations and Content of Premarket Submissions",
@@ -25,16 +25,16 @@
       "url": "https://www.fda.gov/media/119933/download",
       "status": "final guidance (supersedes the 2025-06-27 version). SBOM in machine-readable format, with each component's level of support, end-of-support date and known vulnerabilities.",
       "deadline": "No fixed date, applies now (each premarket submission)",
-      "verified": "2026-12-20"
+      "verified": "2026-12-27"
     },
     "nist-ir-8547": {
       "title": "NIST IR 8547: Transition to Post-Quantum Cryptography Standards",
       "issuer": "NIST",
       "date": "2026-10",
       "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
-      "status": "guidance: quantum-vulnerable public-key algorithms deprecated after 2030, disallowed after 2035",
+      "status": "guidance: quantum-vulnerable public-key algorithms deprecated after 2030, disallowed after 2035. NIST said on 3 December 2026 that it \"will soon release a revised and more aggressive deprecation timeline\" (https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security); no new dates yet.",
       "deadline": "Deprecated after 2030, disallowed after 2035",
-      "verified": "2026-12-20"
+      "verified": "2026-12-27"
     }
   },
   "rules": [

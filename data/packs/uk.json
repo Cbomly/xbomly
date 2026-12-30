@@ -14,9 +14,9 @@
       "issuer": "National Cyber Security Centre (NCSC)",
       "date": "2025-03-20",
       "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
-      "status": "guidance. 2028: finish discovery and assessment, make an initial plan and tell suppliers what you need; 2031: finish highest-priority migrations; 2035: complete migration.",
-      "deadline": "Plan by 2028; priority migrations by 2031; complete by 2035",
-      "verified": "2026-12-20"
+      "status": "guidance. 2028: finish discovery and assessment, make an initial plan and tell suppliers what you need; 2031: finish highest-priority migrations; 2035: complete migration. On 2 December 2026 the NCSC asked organisations to focus on \"completing the highest priority actions by 1st January 2031\" (https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography); it repeated the date on 16 December.",
+      "deadline": "Plan by 2028; highest-priority migrations by 1 January 2031; complete by 2035",
+      "verified": "2026-12-27"
     }
   },
   "rules": [
@@ -32,10 +32,10 @@
     },
     {
       "id": "UK-PQC-002",
-      "title": "Quantum-vulnerable crypto protecting critical assets (by 2031)",
+      "title": "Quantum-vulnerable crypto protecting critical assets (by 1 January 2031)",
       "severity": "high",
-      "message": "The NCSC expects the highest-priority migrations, protecting the most critical assets, to be complete by 2031. Key exchange for long-lived data and signatures on software updates are usually top of the list.",
-      "due": "2031",
+      "message": "The NCSC expects the highest-priority migrations, protecting the most critical assets, to be complete by 1 January 2031. Key exchange for long-lived data and signatures on software updates are usually top of the list.",
+      "due": "1 January 2031",
       "references": [
         "ncsc-pqc-timelines"
       ]

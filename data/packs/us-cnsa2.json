@@ -25,7 +25,7 @@
       "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
       "status": "advice to National Security Systems owners, operators and vendors to \"immediately accelerate\" the move to post-quantum cryptography, after frontier AI companies disclosed discoveries that affect the security of some cryptography in use. Asks for an inventory of cryptographic dependencies (public-key algorithms, signatures, firmware validation), quantum-resistant firmware signatures and roots of trust, and CNSA 2.0 in acquisitions. No new dates or algorithm changes to CNSA 2.0.",
       "deadline": "No new dates; CNSA 2.0 dates unchanged",
-      "verified": "2026-12-20"
+      "verified": "2026-12-27"
     }
   },
   "rules": [

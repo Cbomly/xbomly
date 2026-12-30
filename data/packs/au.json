@@ -21,10 +21,11 @@
     "asd-ism": {
       "title": "Information Security Manual (ISM), Guidelines for cryptography",
       "issuer": "ASD",
-      "date": "2025",
-      "url": "https://www.cyber.gov.au/ism",
-      "status": "framework; lists ASD-approved algorithms and parameter sets (not quoted in this pack)",
-      "deadline": "No fixed date, applies now"
+      "date": "2026-12",
+      "url": "https://www.cyber.gov.au/ism/2026-12/guidelines-for-cryptography",
+      "status": "framework, December 2026 version. RSA, DH, ECDH and ECDSA \"will not be approved beyond 2030\"; for interoperability and maintainability, nor will ML-KEM-768, ML-DSA-65, SHA-224, SHA-256, AES-128 and AES-192. New cryptographic equipment, applications and libraries support ML-DSA-87, ML-KEM-1024, SHA-384, SHA-512 and AES-256 by 2030 (ISM-1917).",
+      "deadline": "RSA, DH, ECDH and ECDSA not approved beyond 2030",
+      "verified": "2026-12-27"
     }
   },
   "rules": [
@@ -32,7 +33,7 @@
       "id": "AU-PQC-001",
       "title": "Traditional asymmetric crypto: stop using it by end of 2030",
       "severity": "high",
-      "message": "The ISM recommends ceasing use of traditional asymmetric cryptography (RSA, DH, ECDH, ECDSA) by the end of 2030, Critical systems should start moving by the end of 2028.",
+      "message": "The ISM recommends ceasing use of traditional asymmetric cryptography (RSA, DH, ECDH, ECDSA) by the end of 2030. Critical systems should start moving by the end of 2028.",
       "due": "End of 2030 (critical systems start by end of 2028)",
       "references": [
         "asd-planning-pqc",
